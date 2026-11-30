@@ -1,5 +1,5 @@
 /** Catalog articles and popups share this presentation, not generic record cards. */
-import {hasSourceTableLayout, renderSourceTable} from './source-table.mjs';
+import {hasSourceTableLayout, renderSourceTable,inlineTableField,renderReferenceWeapon} from './source-table.mjs';
 export function createReferencePresenter({el,factValue,anchor,contract,cards,payload,allowedIds,renderWeapon,renderProfile,linkTerms=()=>{}}) {
   const value=(tag,field)=>{const node=factValue(tag,field);node.className='reference-fact';return node;};
   function render(id,{popup=false}={}) {
@@ -7,9 +7,11 @@ export function createReferencePresenter({el,factValue,anchor,contract,cards,pay
     if(!model)return el('p','v2-not-found','This reference is unavailable. Choose an entry from the Glossary.');
     const article=el('article','v1-reference-article');article.dataset.cardId=model.targetId;
     const target=cards.get(id);
-    if(target.kind==='PROFILE'&&renderProfile||target.kind==='WEAPON_PROFILE'&&renderWeapon) {
+    const weaponView=card=>renderWeapon?renderWeapon(card,{popup:true}):renderReferenceWeapon({el,card,factValue,
+      headingId:popup&&target.kind==='WEAPON_PROFILE'?'v2-detail-heading':null});
+    if(target.kind==='PROFILE'&&renderProfile||target.kind==='WEAPON_PROFILE') {
       article.append(el('p','reference-context',`${model.category} · ${model.contextLabel}`),
-        target.kind==='WEAPON_PROFILE'?renderWeapon(target,{popup:true}):renderProfile(target,{inDialog:true}));
+        target.kind==='WEAPON_PROFILE'?weaponView(target):renderProfile(target,{inDialog:true}));
       return article;
     }
     const header=el('header','reference-header');
@@ -30,7 +32,7 @@ export function createReferencePresenter({el,factValue,anchor,contract,cards,pay
       image.loading='lazy';figure.append(image);article.append(figure);
     }
     for(const section of model.sections) {
-      if(section.card.kind==='WEAPON_PROFILE'&&renderWeapon){article.append(renderWeapon(section.card,{popup:true}));continue;}
+      if(section.card.kind==='WEAPON_PROFILE'){article.append(weaponView(section.card));continue;}
       const body=el('section','reference-definition');body.dataset.cardId=section.card.id;
       if(section.card.id!==id)body.append(el('h3','',section.card.title));
       const tables=new Map();
@@ -39,13 +41,15 @@ export function createReferencePresenter({el,factValue,anchor,contract,cards,pay
       }
       // Exact duplicate table capture lines are display-only, as in the V1 book.
       const echoes=new Set([...tables.values()].map(fields=>[...fields].sort((a,b)=>a.table.row-b.table.row||a.table.column-b.table.column).map(field=>String(field.value)).join('')));
-      for(const field of section.fields) {
+      for(const originalField of section.fields) {
+        const field=inlineTableField(section.card,originalField,cards);
         if(field.presentation==='table-cell'||field.presentation==='caption'||/\/lines\/\d+\/label$/.test(field.source?.path || ''))continue;
         const paragraph=el('p');
         const caption=section.card.fields.find(item=>item.id===field.captionFactId);
         if(caption)paragraph.append(value('strong',caption),el('br'));
         else if(field.source?.path==='/cp')paragraph.append(documentText('CP: '));
-        const display=typeof field.value==='string'&&echoes.size?{...field,displayValue:field.value.split('\n').filter(line=>!echoes.has(line.trim())).join('\n')}:field;
+        const text=field.displayValue??field.value;
+        const display=typeof text==='string'&&echoes.size?{...field,displayValue:text.split('\n').filter(line=>!echoes.has(line.trim())).join('\n')}:field;
         paragraph.append(value('span',display));body.append(paragraph);
       }
       for(const fields of tables.values()) {

@@ -1,4 +1,5 @@
 import {requiredKeywordField} from '../keyword-values.mjs';
+import {renderWeaponProfileTable,weaponProfileLayout,weaponFieldLabels} from './source-table.mjs';
 import {createEquipmentReferenceResolver} from './equipment-reference.mjs';
 import {focusedRuleField} from './rule-popup.mjs';
 import {createVisibleUnitArtLoader} from './datasheet-v1-layout.mjs';
@@ -54,7 +55,6 @@ const layoutPath=field=>field.presentationPath ?? field.source?.path;
 const pointerKey=field=>layoutPath(field)?.slice(1).split('/')[0];
 const single=(card,key)=>card.fields.find(f=>layoutPath(f)==='/'+key);
 const domKey=value=>encodeURIComponent(value).replace(/%/g,'_');
-const weaponFieldLabels=mode=>({range:'Range',attacks:'A',skill:mode==='melee'?'WS':'BS',strength:'S',ap:'AP',damage:'D'});
 
 /** Two source representations, one physical datasheet. An explicit section
  * identity and a unique whole paragraph prove the overlap, never a title match
@@ -434,18 +434,22 @@ export function createDatasheetPresenter({document,payload,cards,el,factValue,an
       row.append(el('p','reference-context',modeValue==='ranged'?'Ranged weapon':'Melee weapon'));
       const h=el('h3');h.append(nameCell);row.append(h);
     }else row.append(nameCell);
-    const fieldLabels=weaponFieldLabels(mode?.value??card.weaponMode);
-    let table,body;
-    if(popup){table=el('table','popup-weapon-table');const head=el('tr');for(const label of Object.values(fieldLabels)){const th=el('th','',label);th.scope='col';head.append(th);}const thead=el('thead');thead.append(head);body=el('tr');const tbody=el('tbody');tbody.append(body);table.append(thead,tbody);}
-    for(const [key,label] of Object.entries(fieldLabels)){
-      const field=single(card,key);if(!field)throw new TypeError(`Missing typed weapon field ${card.id}/${key}`);
-      const cell=el(popup?'td':'div');cell.dataset.label=label;
-      if(!popup)cell.setAttribute('role','cell');
-      const value=factValue('span',field);value.classList.add('ds-effective-value');cell.append(value);
-      const change=modifiers(card,field,instanceId);if(change){cell.dataset.rosterBaseValue=change.dataset.rosterBaseValue;cell.dataset.rosterModifier=change.dataset.rosterModifier;cell.append(change);}
-      (popup?body:row).append(cell);used.add(field.id);
+    const weaponValue=(tag,field)=>{
+      const value=factValue(tag,field);value.classList.add('ds-effective-value');return value;
+    };
+    const decorateCell=(cell,field)=>{
+      const change=modifiers(card,field,instanceId);
+      if(change){cell.dataset.rosterBaseValue=change.dataset.rosterBaseValue;cell.dataset.rosterModifier=change.dataset.rosterModifier;cell.append(change);}
+      used.add(field.id);
+    };
+    const layout=weaponProfileLayout(card);
+    if(popup){
+      row.append(renderWeaponProfileTable({el,card,layout,factValue:weaponValue,decorateCell}));
+      for(const {field} of layout.columns){const note=modifierSourceNote(card,field,instanceId);if(note)row.append(note);}
+    }else for(const {label,field} of layout.columns){
+      const cell=el('div');cell.dataset.label=label;cell.setAttribute('role','cell');
+      cell.append(weaponValue('span',field));decorateCell(cell,field);row.append(cell);
     }
-    if(popup){row.append(table);for(const key of Object.keys(fieldLabels)){const note=modifierSourceNote(card,single(card,key),instanceId);if(note)row.append(note);}}
     return row;
   };
   const renderSection=(card,{instanceId,inDialog=false,omitSourceHeading=false,sourceListFieldIds=new Set()}={})=>{

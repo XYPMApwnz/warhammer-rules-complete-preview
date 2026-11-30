@@ -96,6 +96,46 @@ async function fullBookCoverage(){
   assert.deepEqual(result.missing,[],'Every declared library datasheet and detachment is rendered in the normal full book');
   return result;
 }
+const flattenedWeaponHeader=/RANGE\s+A\s+(?:WS|BS)\s+S\s+AP\s+D/i;
+async function assertWeaponTables(card,{book,id,width,values,skill}){
+  await card.waitFor();
+  const visibleTables=await card.locator('table:visible').all();
+  assert.equal(visibleTables.length,values.length,`${book}/${id}: visible table structure`);
+  for(const [index,table] of visibleTables.entries()){
+    assert.deepEqual((await table.locator('th').allTextContents()).map(text=>text.toUpperCase()),['RANGE','A',skill,'S','AP','D']);
+    const data=await table.locator('tbody tr').last().locator('td').allTextContents();
+    assert.deepEqual(data,values[index],`${book}/${id}: exact source row`);
+  }
+  for(const prose of await card.locator('p').allTextContents())assert.doesNotMatch(prose,flattenedWeaponHeader);
+  rows.push({book,width,screen:'source-weapon-table',id,tables:values.length,status:'PASS'});
+}
+async function checkWeaponTables(book,width){
+  const expected=book==='chaos-space-marines'?[
+    {id:'official-update-28',values:[['Melee','5','2+','8','‑3','3']]},
+    {id:'official-update-30',values:[['Melee','6','2+','14','‑3','3'],['Melee','12','2+','8','‑1','2']]}
+  ]:['space-marines','blood-angels','dark-angels'].includes(book)?[
+    {id:'enhancement-sm-90b7ccf121e34215',values:[['Melee','6','2+','7','-3','3']]}
+  ]:[];
+  for(const {id,values} of expected){
+    const card=page.locator(`main .v1-contents-pages article[data-card-id="${id}"]`).first();
+    await assertWeaponTables(card,{book,id,width,values,skill:'WS'});
+  }
+}
+async function checkEquipmentWeaponTables(book,page){
+  for(const width of fixture.widths){
+    await page.setViewportSize({width,height:900});
+    for(const [id,value] of [
+      ['drone-gun-drone',['20"','2','5+','5','0','1']],
+      ['drone-missile-drone',['30"','2','5+','7','-1','2']]
+    ]){
+      await page.goto(`${origin}/v2/app.html?v2=REFERENCE&book=${book}&registry=${book}&view=reference#${id}`);
+      await assertWeaponTables(page.locator(`main article[data-card-id="${id}"]`).first(),{book,id,width,values:[value],skill:'BS'});
+      const globalId=`army::${book}::equipment_rule::${id}`;
+      await page.goto(`${origin}/v2/app.html?v2=GLOSSARY&registry=${book}&field=${encodeURIComponent('/glossary/'+globalId)}#${id}`);
+      await assertWeaponTables(page.locator(`main article[data-card-id="${globalId}"]`).first(),{book,id:globalId,width,values:[value],skill:'BS'});
+    }
+  }
+}
 const mobileTitles=[
   {book:'adeptus-mechanicus',id:'detachment-eradication-cohort:stratagem:4',text:'THREAT‑COGITATION TARGETERS'},
   {book:'adeptus-mechanicus',id:'detachment-luminen-auto-choir:stratagem:2',text:'CHANT OF ELECTROTRACTION'},
@@ -135,6 +175,13 @@ try{
         await page.setViewportSize({width,height:900});
         await scan({book,screen:'full-normal-library',width,coverage});
         await titleFits(book,width);
+        await checkWeaponTables(book,width);
+      }
+      if(book==='tau-empire'){
+        const referencePage=await context.newPage();
+        referencePage.on('pageerror',error=>errors.push(error.message));
+        try{await checkEquipmentWeaponTables(book,referencePage);}
+        finally{await referencePage.close();}
       }
       for(const input of fixture.cases.filter(row=>row.bookId===book)){
         current={book,screen:'import',inputId:input.id};await roster();

@@ -16,6 +16,7 @@ import {createEffectiveCoreCatalog} from '../../core-rules/content/effective-cor
 import {buildPresentationReferences,referenceDeclaration} from './presentation-reference-build.mjs';
 import {buildCSMRosterPresentation} from './roster-presentation.mjs';
 import {modelBaseDisplayValue} from '../../shared/army-book-app-v2/model-base-presentation.mjs';
+import {projectOfficialTableLayout} from './official-table-presentation.mjs';
 
 const read=name=>parseProducerJSON(fs.readFileSync(new URL(name,import.meta.url),'utf8'));
 const aliases={MODEL_PROFILE:'PROFILE',CORE_ABILITY_MEMBERSHIP:'RULE_REFERENCE',ARMY_RULE_MEMBERSHIP:'RULE_REFERENCE',
@@ -28,7 +29,7 @@ const visiblePaths={DATASHEET:[],PROFILE:['name','stats'],WEAPON_PROFILE:['name'
   MFM_UNIT_POINTS:['sourceLabel','minModels','maxModels','value'],MFM_PAID_UPGRADE:['title','sourceLabel','value'],
   DETACHMENT:['title'],DETACHMENT_RULE:['title','text','blocks','content'],ARMY_RULE:['title','text','blocks'],
   ENHANCEMENT:['title','text'],STRATAGEM:['title','cp','category','lines'],
-  SOURCE_UPDATE_REFERENCE:['officialQuestion','officialAnswer','instruction','text'],UPGRADE_OPTION:['text'],NAMED_RULE_COMPONENT:['text'],
+  SOURCE_UPDATE_REFERENCE:['officialQuestion','officialAnswer','instruction','text','tables'],UPGRADE_OPTION:['text'],NAMED_RULE_COMPONENT:['text'],
   STRUCTURED_RULE_TABLE:['rows'],COMPOSITION_MEMBER:['sourceText'],MODEL_BASE_METADATA:['text'],
   KEYWORD_MEMBERSHIP:['keyword'],FACTION_KEYWORD:['keyword'],DETACHMENT_ROSTER_METADATA:['title','detachmentPoints','forceDispositions','qualifiers'],
   ENHANCEMENT_COST_QUALIFIERS:['title','value','qualifiers']};
@@ -47,6 +48,7 @@ export function buildApp(built=buildCSMContracts(),{relatedRules}={}){
   for(const unit of model.entities.filter(e=>e.kind==='DATASHEET'))unit.data.profileIds=unit.data.modelProfileIds;
   const payload=prepareSourceProducer(projectArmyBook(model,new Map(),{title:'Chaos Space Marines',edition:'11th Edition'}));
   const cards=new Map(payload.cards.map(c=>[c.id,c]));
+  const officialTableBindings=new Map(read('./official-updates.json').evidence.sourceBindings.updates.map(binding=>[binding.sourceEntityId,binding]));
   const mfmSource=read('../sources/official-mfm-v1.5.json');
   for(const entity of facts.entities.filter(e=>e.kind==='POINTS_SCHEDULE_ROW')){
     const occurrence=entity.provenance.find(p=>p.document.endsWith('/official-mfm-v1.5.json'));
@@ -94,7 +96,12 @@ export function buildApp(built=buildCSMContracts(),{relatedRules}={}){
       if(field.source.path==='/officialQuestion'){field.label='Question';field.presentation='heading';}
       else{field.label='Answer';field.presentationPath=`/clauses/${i}/text`;}
     }
-    if(entity.kind==='OFFICIAL_UPDATE')for(const field of card.fields)field.presentationPath='/text';
+    if(entity.kind==='OFFICIAL_UPDATE'){
+      card.fields=card.fields.filter(field=>!field.source.path.startsWith('/tables/')||/^\/tables\/\d+\/rows\/\d+\/\d+$/.test(field.source.path));
+      for(const field of card.fields.filter(field=>field.source.path==='/instruction'))field.presentationPath='/text';
+      const binding=entity.provenance.map(source=>officialTableBindings.get(source.sourceEntityId)).find(Boolean);
+      projectOfficialTableLayout(card,entity,binding);
+    }
   }
   for(const entity of facts.entities){
     const card=cards.get(entity.id),parent=cards.get(entity.ownerId);

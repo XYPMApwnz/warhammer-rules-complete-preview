@@ -28188,6 +28188,7 @@
         "entityId": "enhancement-sm-90b7ccf121e34215"
       },
       "children": [
+        "weapon-sm-a6208152793e4b34",
         "mfm-enhancement-a06e73d10535a062"
       ],
       "fields": [
@@ -28212,7 +28213,8 @@
           "source": {
             "entityId": "enhancement-sm-90b7ccf121e34215",
             "path": "/text"
-          }
+          },
+          "displayValue": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:"
         },
         {
           "id": "enhancement-sm-90b7ccf121e34215::/itemKind",
@@ -28245,7 +28247,8 @@
           "source": {
             "entityId": "enhancement-sm-90b7ccf121e34215",
             "path": "/eligibilityText"
-          }
+          },
+          "displayValue": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:"
         },
         {
           "id": "enhancement-sm-90b7ccf121e34215::/execution",
@@ -28260,12 +28263,41 @@
         }
       ],
       "links": [],
+      "inlineTables": [
+        {
+          "fieldId": "enhancement-sm-90b7ccf121e34215::/text",
+          "start": 85,
+          "end": 168,
+          "text": "MELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
+          "weaponIds": [
+            "weapon-sm-a6208152793e4b34"
+          ],
+          "tableIds": [],
+          "sourceRefs": [{"documentId":"documents-6dbfe6dc428c1cf6","referenceId":"refs-cd9241c0051ab348","documentRole":"DOCUMENT"}],
+          "sourceBindings": "bindings-d2ec52a0eccdc094"
+        },
+        {
+          "fieldId": "enhancement-sm-90b7ccf121e34215::/eligibilityText",
+          "start": 85,
+          "end": 168,
+          "text": "MELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
+          "weaponIds": [
+            "weapon-sm-a6208152793e4b34"
+          ],
+          "tableIds": [],
+          "sourceRefs": [{"documentId":"documents-a6f699dba831d9cf","referenceId":"refs-d0e0ffeb9f566cd9","documentRole":"DOCUMENT"}],
+          "sourceBindings": "bindings-d2ec52a0eccdc094"
+        }
+      ],
+      "inlineWeaponIds": [
+        "weapon-sm-a6208152793e4b34"
+      ],
       "identity": {
         "registryId": "space-marines",
         "canonicalId": "enhancement-sm-90b7ccf121e34215"
       },
       "sourceRefs": [{"documentId":"documents-3b10e7bb0d4f7d3f","referenceId":"refs-19906b789eb541fc","documentRole":"DOCUMENT","locators":[{"kind":"HTML_POINTER","value":"/html/body/div/div[1]/div[3]/div[8]/div[3]/div[3]/div[1]/table/tbody[2]/tr/td"}]}],
-      "sourceBindings": "bindings-76d9c34dd123a079",
+      "sourceBindings": "bindings-8e327530e0fb5990",
       "fieldProvenance": {}
     },
     {
@@ -168329,6 +168361,156 @@
       },
       "sourceRefs": [{"documentId":"documents-5589f6ced0efb82a","referenceId":"refs-8acbeec0e9a0b248","documentRole":"DOCUMENT","locators":[{"kind":"HTML_POINTER","value":"/html/body/div/div[1]/div[3]/div[30]/div[2]/div[2]/div[1]/table/tbody[3]/tr[2]"}]}],
       "sourceBindings": "bindings-3a11b9ae1c81fa7a",
+      "fieldProvenance": {}
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34",
+      "kind": "WEAPON_PROFILE",
+      "title": "Imperium’s Sword",
+      "parentId": "enhancement-sm-90b7ccf121e34215",
+      "contextId": "enhancement-sm-90b7ccf121e34215",
+      "source": {
+        "entityId": "weapon-sm-a6208152793e4b34"
+      },
+      "children": [],
+      "fields": [
+        {
+          "id": "weapon-sm-a6208152793e4b34::/name",
+          "label": "name",
+          "value": "Imperium’s Sword",
+          "type": "text",
+          "contextId": "enhancement-sm-90b7ccf121e34215",
+          "source": {
+            "entityId": "weapon-sm-a6208152793e4b34",
+            "path": "/name"
+          },
+          "presentation": "heading"
+        },
+        {
+          "id": "weapon-sm-a6208152793e4b34::/range",
+          "label": "Range",
+          "value": "Melee",
+          "type": "text",
+          "contextId": "enhancement-sm-90b7ccf121e34215",
+          "source": {
+            "entityId": "weapon-sm-a6208152793e4b34",
+            "path": "/range"
+          },
+          "presentation": "stat"
+        },
+        {
+          "id": "weapon-sm-a6208152793e4b34::/attacks",
+          "label": "Attacks",
+          "value": "6",
+          "type": "text",
+          "contextId": "enhancement-sm-90b7ccf121e34215",
+          "source": {
+            "entityId": "weapon-sm-a6208152793e4b34",
+            "path": "/attacks"
+          },
+          "presentation": "stat"
+        },
+        {
+          "id": "weapon-sm-a6208152793e4b34::/skill",
+          "label": "Hit",
+          "value": "2+",
+          "type": "text",
+          "contextId": "enhancement-sm-90b7ccf121e34215",
+          "source": {
+            "entityId": "weapon-sm-a6208152793e4b34",
+            "path": "/skill"
+          },
+          "presentation": "stat"
+        },
+        {
+          "id": "weapon-sm-a6208152793e4b34::/strength",
+          "label": "Strength",
+          "value": "7",
+          "type": "text",
+          "contextId": "enhancement-sm-90b7ccf121e34215",
+          "source": {
+            "entityId": "weapon-sm-a6208152793e4b34",
+            "path": "/strength"
+          },
+          "presentation": "stat"
+        },
+        {
+          "id": "weapon-sm-a6208152793e4b34::/ap",
+          "label": "AP",
+          "value": "-3",
+          "type": "text",
+          "contextId": "enhancement-sm-90b7ccf121e34215",
+          "source": {
+            "entityId": "weapon-sm-a6208152793e4b34",
+            "path": "/ap"
+          },
+          "presentation": "stat"
+        },
+        {
+          "id": "weapon-sm-a6208152793e4b34::/damage",
+          "label": "Damage",
+          "value": "3",
+          "type": "text",
+          "contextId": "enhancement-sm-90b7ccf121e34215",
+          "source": {
+            "entityId": "weapon-sm-a6208152793e4b34",
+            "path": "/damage"
+          },
+          "presentation": "stat"
+        },
+        {
+          "id": "weapon-sm-a6208152793e4b34::/abilities",
+          "label": "abilities",
+          "value": [],
+          "type": "tokens",
+          "contextId": "enhancement-sm-90b7ccf121e34215",
+          "source": {
+            "entityId": "weapon-sm-a6208152793e4b34",
+            "path": "/abilities"
+          },
+          "displayValue": "No weapon abilities"
+        },
+        {
+          "id": "weapon-sm-a6208152793e4b34::/sourceWeaponCellText",
+          "label": "source Weapon Cell Text",
+          "value": "Imperium’s Sword",
+          "type": "text",
+          "contextId": "enhancement-sm-90b7ccf121e34215",
+          "source": {
+            "entityId": "weapon-sm-a6208152793e4b34",
+            "path": "/sourceWeaponCellText"
+          }
+        },
+        {
+          "id": "weapon-sm-a6208152793e4b34::/ownership",
+          "label": "ownership",
+          "value": "ENHANCEMENT_PROFILE_ONLY",
+          "type": "text",
+          "contextId": "enhancement-sm-90b7ccf121e34215",
+          "source": {
+            "entityId": "weapon-sm-a6208152793e4b34",
+            "path": "/ownership"
+          }
+        },
+        {
+          "id": "weapon-sm-a6208152793e4b34::/mode",
+          "label": "mode",
+          "value": "melee",
+          "type": "text",
+          "contextId": "enhancement-sm-90b7ccf121e34215",
+          "source": {
+            "entityId": "weapon-sm-a6208152793e4b34",
+            "path": "/mode"
+          }
+        }
+      ],
+      "links": [],
+      "identity": {
+        "registryId": "space-marines",
+        "canonicalId": "weapon-sm-a6208152793e4b34"
+      },
+      "sourceRefs": [{"documentId":"documents-3b10e7bb0d4f7d3f","referenceId":"refs-bcba590039112202","documentRole":"DOCUMENT","locators":[{"kind":"HTML_POINTER","value":"/html/body/div/div[1]/div[3]/div[8]/div[3]/div[3]/div[1]/table/tbody[2]/tr/td/div[2]/table/tbody[3]/tr[2]"}]}],
+      "sourceBindings": "bindings-a337b8aa0629f5f2",
       "fieldProvenance": {}
     },
     {
@@ -335125,6 +335307,127 @@
       "value": "ranged",
       "cardId": "weapon-sm-a50d187b500c4699",
       "contextId": "unit-sm-bc409233f3fe4dc1",
+      "ownerType": "CANONICAL_V2"
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34::/name",
+      "entityId": "weapon-sm-a6208152793e4b34",
+      "path": [
+        "name"
+      ],
+      "value": "Imperium’s Sword",
+      "cardId": "weapon-sm-a6208152793e4b34",
+      "contextId": "enhancement-sm-90b7ccf121e34215",
+      "ownerType": "CANONICAL_V2"
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34::/range",
+      "entityId": "weapon-sm-a6208152793e4b34",
+      "path": [
+        "range"
+      ],
+      "value": "Melee",
+      "cardId": "weapon-sm-a6208152793e4b34",
+      "contextId": "enhancement-sm-90b7ccf121e34215",
+      "ownerType": "CANONICAL_V2"
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34::/attacks",
+      "entityId": "weapon-sm-a6208152793e4b34",
+      "path": [
+        "attacks"
+      ],
+      "value": "6",
+      "cardId": "weapon-sm-a6208152793e4b34",
+      "contextId": "enhancement-sm-90b7ccf121e34215",
+      "ownerType": "CANONICAL_V2"
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34::/skill",
+      "entityId": "weapon-sm-a6208152793e4b34",
+      "path": [
+        "skill"
+      ],
+      "value": "2+",
+      "cardId": "weapon-sm-a6208152793e4b34",
+      "contextId": "enhancement-sm-90b7ccf121e34215",
+      "ownerType": "CANONICAL_V2"
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34::/strength",
+      "entityId": "weapon-sm-a6208152793e4b34",
+      "path": [
+        "strength"
+      ],
+      "value": "7",
+      "cardId": "weapon-sm-a6208152793e4b34",
+      "contextId": "enhancement-sm-90b7ccf121e34215",
+      "ownerType": "CANONICAL_V2"
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34::/ap",
+      "entityId": "weapon-sm-a6208152793e4b34",
+      "path": [
+        "ap"
+      ],
+      "value": "-3",
+      "cardId": "weapon-sm-a6208152793e4b34",
+      "contextId": "enhancement-sm-90b7ccf121e34215",
+      "ownerType": "CANONICAL_V2"
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34::/damage",
+      "entityId": "weapon-sm-a6208152793e4b34",
+      "path": [
+        "damage"
+      ],
+      "value": "3",
+      "cardId": "weapon-sm-a6208152793e4b34",
+      "contextId": "enhancement-sm-90b7ccf121e34215",
+      "ownerType": "CANONICAL_V2"
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34::/abilities",
+      "entityId": "weapon-sm-a6208152793e4b34",
+      "path": [
+        "abilities"
+      ],
+      "value": [],
+      "cardId": "weapon-sm-a6208152793e4b34",
+      "contextId": "enhancement-sm-90b7ccf121e34215",
+      "ownerType": "CANONICAL_V2"
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34::/sourceWeaponCellText",
+      "entityId": "weapon-sm-a6208152793e4b34",
+      "path": [
+        "sourceWeaponCellText"
+      ],
+      "value": "Imperium’s Sword",
+      "cardId": "weapon-sm-a6208152793e4b34",
+      "contextId": "enhancement-sm-90b7ccf121e34215",
+      "ownerType": "CANONICAL_V2"
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34::/ownership",
+      "entityId": "weapon-sm-a6208152793e4b34",
+      "path": [
+        "ownership"
+      ],
+      "value": "ENHANCEMENT_PROFILE_ONLY",
+      "cardId": "weapon-sm-a6208152793e4b34",
+      "contextId": "enhancement-sm-90b7ccf121e34215",
+      "ownerType": "CANONICAL_V2"
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34::/mode",
+      "entityId": "weapon-sm-a6208152793e4b34",
+      "path": [
+        "mode"
+      ],
+      "value": "melee",
+      "cardId": "weapon-sm-a6208152793e4b34",
+      "contextId": "enhancement-sm-90b7ccf121e34215",
       "ownerType": "CANONICAL_V2"
     },
     {

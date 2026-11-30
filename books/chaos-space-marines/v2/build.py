@@ -263,7 +263,7 @@ def bind_corrections(records, accounting, official, corpus, identities):
         affected = sorted({identity for target in update["targets"] for identity in targets(target)})
         correction["data"] = {"instruction": update["sourceText"], "sourceHeading": update["sourceHeading"],
                               "status": update["status"], "effectiveTargetIds": affected}
-        for key in ("unappliedOccurrences", "adjudications", "profileInventory"):
+        for key in ("unappliedOccurrences", "adjudications", "profileInventory", "tables", "inlineTableOccurrences"):
             if key in update:
                 correction["data"][key] = copy.deepcopy(update[key])
         for identity in affected:

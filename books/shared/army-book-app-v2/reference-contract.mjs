@@ -79,7 +79,8 @@ export function createReferenceContract({cards,index,registryId='book',coreRegis
       // Existing canonical content hierarchy, filtered by book/reference scope.
       for(const childId of owner.children || []) {
         const child=cards.get(childId);
-        if(available.has(childId)&&child&&(['ARMY_RULE_COMPONENT','DETACHMENT_RULE','ENHANCEMENT','STRATAGEM'].includes(child.kind)||owner.kind==='ENHANCEMENT'&&child.kind==='WEAPON_PROFILE'))definition(child,next);
+        if(available.has(childId)&&child&&(['ARMY_RULE_COMPONENT','DETACHMENT_RULE','ENHANCEMENT','STRATAGEM'].includes(child.kind)||
+          (owner.kind==='ENHANCEMENT'||owner.inlineWeaponIds?.includes(childId))&&child.kind==='WEAPON_PROFILE'))definition(child,next);
       }
     }
     definition(card);

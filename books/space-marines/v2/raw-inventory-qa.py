@@ -248,6 +248,20 @@ def raw_oracle():
             value = text(clone)
             target.append(observation('ENHANCEMENT',cell,path,{'title':name,'text':value,
                 'itemKind':'UNIT_UPGRADE' if upgrade else 'ENHANCEMENT','scope':'UNIT' if upgrade else 'MODEL'},heading))
+            # Independent RAW oracle: inline tables use seven direct columns;
+            # their one-cell long label is a responsive alias, not a weapon.
+            for table in nodes(cell,'wTable'):
+                for row in nodes(table,'dsWeaponRow'):
+                    cells=row.xpath('./td')
+                    assert len(cells)==7,'Incomplete inline RAW weapon'
+                    names=nodes(cells[0],'dsWeaponName')
+                    assert len(names)==1
+                    data=dict(zip(['range','attacks','skill','strength','ap','damage'],
+                        [norm(c.text_content()) for c in cells[1:]]))
+                    data.update(name=norm(names[0].text_content()),
+                        abilities=[norm(n.text_content()) for n in nodes(cells[0],'kwbw')],
+                        sourceWeaponCellText=text(cells[0]),ownership='ENHANCEMENT_PROFILE_ONLY')
+                    target.append(observation('WEAPON_PROFILE',row,path,data,cell))
             result['coverage']['enhancementListItems'] += sum(len(n.xpath('.//li')) for n in cell if n is not label and not has(n,'ShowFluff'))
         for strat in nodes(container,'str11Wrap'):
             target.append(observation('STRATAGEM',strat,path,
@@ -352,6 +366,9 @@ def compare(records, oracle, bindings, addresses, cross_owner=False):
         'DETACHMENT':{'DETACHMENT_RULE':'ruleIds','ENHANCEMENT':'enhancementIds','STRATAGEM':'stratagemIds'},
         'DETACHMENT_RULE':{'DETACHMENT_RULE':'nestedRuleIds'}}
     for row in records:
+        if row['kind']=='ENHANCEMENT' and 'weaponIds' in row['data']:
+            children=[r['id'] for r in records if r.get('parentId')==row['id'] and r['kind']=='WEAPON_PROFILE']
+            need(row['data']['weaponIds']==children,'wrong-inline-weapon-membership:'+row['sourceEntityId'])
         for kind,field in fields.get(row['kind'],{}).items():
             children = [r['id'] for r in records if r.get('parentId')==row['id'] and r['kind']==kind]
             listed=row['data'].get(field)

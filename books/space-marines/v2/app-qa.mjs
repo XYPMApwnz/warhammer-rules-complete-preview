@@ -22,7 +22,9 @@ assert.equal(cards.size,payload.cards.length);
 const referenceIds=['detachment-dw-c015c08e99c14972','detachment-rule-dw-b41deacc51464866','mfm-detachment-68a77cb979c24615'];
 const referenceSource=publicationView(read('./generated/deathwatch-mfm-presentation.json'));
 const cross=read('./generated/cross-owner-references.json'),importBook=read('./generated/roster-import.json');
-assert.equal(original.size,2339); // 1954 unchanged native book cards + 385 canonical Core cards.
+assert.equal(original.size,2340); // 1954 retained native cards + one source-bound inline weapon + 385 Core cards.
+assert.equal([...original.keys()].filter(id=>id!=='weapon-sm-a6208152793e4b34').length,2339);
+assert.equal(original.get('weapon-sm-a6208152793e4b34')?.parentId,'enhancement-sm-90b7ccf121e34215');
 function assertReferenceBoundary(view,book=importBook){
   view=publicationView(view);book=sourceDeclarationView(book);
   const index=new Map(view.cards.map(card=>[card.id,card]));

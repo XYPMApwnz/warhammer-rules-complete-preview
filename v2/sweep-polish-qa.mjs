@@ -39,3 +39,4 @@ for(const change of [r=>r.ruleId='different-rule',r=>r.policy.contextQuote+=' A 
 }
 assert.notEqual(conditionalSourceTextKey(row,{...provenance,pointer:'/different-rule'},{sourceKind:'DETACHMENT_RULE'}),key);checks++;
 console.log(JSON.stringify({status:'PASS',checks,sourceFactsMutated:false,physicalRecipientsMutated:false}));
+import '../books/shared/army-book-app-v2/weapon-table-contract-qa.mjs';

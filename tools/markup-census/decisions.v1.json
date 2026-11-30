@@ -24042,21 +24042,34 @@
         ],
         [
           "eligibilityText"
+        ],
+        [
+          "inlineTableOccurrences",
+          0,
+          "text"
+        ],
+        [
+          "inlineTableOccurrences",
+          1,
+          "text"
         ]
       ],
-      "sourceFingerprint": "2ce08694cca883fe8533ab7367b0137c3f03c408c2258d9132879a7b77599be8",
-      "category": "RECIPIENTS_ONLY",
-      "reason": "Actual native canonical clauses record recipient(s); reviewed-text/conditional-policy rendering routes full source text without executing combat.",
+      "sourceFingerprint": "7ee31bef805f6ffd4be345b91bc01ecd8b829b4988d4ba05ce8e16dcb861292c",
+      "category": "EXECUTED",
+      "reason": "The source-bound Imperium’s Sword weapon profile is granted only to the assigned physical bearer.",
       "evidence": [
         "books/blood-angels/v2/generated/roster-import.json",
         "books/blood-angels/v2/roster-runtime.mjs",
-        "books/space-marines/v2/rule-clause-review.json"
+        "books/space-marines/v2/rule-clause-review.json",
+        "books/space-marines/v2/inline-weapon-roster-qa.mjs"
       ],
       "partial": false,
       "proof": {
-        "bindingFingerprint": "3301782e56ec21a2eac39ce4994831b76f80eac7e36bfdefbde0c47f29b901b1",
-        "capabilityFingerprint": "cbeccb2b14fab9b4c79034c7386ebf40b97a83520e13c0d7f7debcfac234c525",
-        "operations": [],
+        "bindingFingerprint": "cd0a83028df12963c31d2bf54eef1ff0f76ee831756c49d380c3c463654458f9",
+        "capabilityFingerprint": "29b472bf290ea2618059848a0fb14f9092cbe703ead222e6c4dcd5fc0626776a",
+        "operations": [
+          "CONTRIBUTE_WEAPON_PROFILE"
+        ],
         "sourceFields": [
           [
             "title"
@@ -24066,11 +24079,21 @@
           ],
           [
             "eligibilityText"
+          ],
+          [
+            "inlineTableOccurrences",
+            0,
+            "text"
+          ],
+          [
+            "inlineTableOccurrences",
+            1,
+            "text"
           ]
         ],
         "clauseIds": [
-          "enhancement-sm-90b7ccf121e34215#text:19-47",
-          "enhancement-sm-90b7ccf121e34215#text:48-168"
+          "inline-weapon-contribution",
+          "enhancement-sm-90b7ccf121e34215#text:19-47"
         ],
         "conditions": [],
         "abilityPresence": false,
@@ -70621,21 +70644,34 @@
         ],
         [
           "eligibilityText"
+        ],
+        [
+          "inlineTableOccurrences",
+          0,
+          "text"
+        ],
+        [
+          "inlineTableOccurrences",
+          1,
+          "text"
         ]
       ],
-      "sourceFingerprint": "7e82bf1c878ae70a7c1e46c1da3d26183b5cc466e1cd2501bbd17fd4be6b1de3",
-      "category": "RECIPIENTS_ONLY",
-      "reason": "Actual native canonical clauses record recipient(s); reviewed-text/conditional-policy rendering routes full source text without executing combat.",
+      "sourceFingerprint": "ab1a12fba2adbbb2cba1b865cd3cfbd319833a4b982cd023f73d60363e4c0079",
+      "category": "EXECUTED",
+      "reason": "The source-bound Imperium’s Sword weapon profile is granted only to the assigned physical bearer.",
       "evidence": [
         "books/dark-angels/v2/generated/roster-import.json",
         "books/dark-angels/v2/roster-runtime.mjs",
-        "books/space-marines/v2/rule-clause-review.json"
+        "books/space-marines/v2/rule-clause-review.json",
+        "books/space-marines/v2/inline-weapon-roster-qa.mjs"
       ],
       "partial": false,
       "proof": {
-        "bindingFingerprint": "3301782e56ec21a2eac39ce4994831b76f80eac7e36bfdefbde0c47f29b901b1",
-        "capabilityFingerprint": "78c456ca5cfb71edbb6800252ff8321975ea29b7970df412f5f1186bf851ed2c",
-        "operations": [],
+        "bindingFingerprint": "cd0a83028df12963c31d2bf54eef1ff0f76ee831756c49d380c3c463654458f9",
+        "capabilityFingerprint": "baea7f7f5043cabe7884e96b513c88af4af7b58f707b8b8fd35a6758e20ca912",
+        "operations": [
+          "CONTRIBUTE_WEAPON_PROFILE"
+        ],
         "sourceFields": [
           [
             "title"
@@ -70645,11 +70681,21 @@
           ],
           [
             "eligibilityText"
+          ],
+          [
+            "inlineTableOccurrences",
+            0,
+            "text"
+          ],
+          [
+            "inlineTableOccurrences",
+            1,
+            "text"
           ]
         ],
         "clauseIds": [
-          "enhancement-sm-90b7ccf121e34215#text:19-47",
-          "enhancement-sm-90b7ccf121e34215#text:48-168"
+          "inline-weapon-contribution",
+          "enhancement-sm-90b7ccf121e34215#text:19-47"
         ],
         "conditions": [],
         "abilityPresence": false,
@@ -118011,21 +118057,34 @@
         ],
         [
           "eligibilityText"
+        ],
+        [
+          "inlineTableOccurrences",
+          0,
+          "text"
+        ],
+        [
+          "inlineTableOccurrences",
+          1,
+          "text"
         ]
       ],
-      "sourceFingerprint": "9caddfe30b4cd0ea39e3a14201f73aba4977957c16b7892193f79dbe92406b68",
-      "category": "RECIPIENTS_ONLY",
-      "reason": "Actual native canonical clauses record recipient(s); reviewed-text/conditional-policy rendering routes full source text without executing combat.",
+      "sourceFingerprint": "72f4ec7961f82f5831c96f8495d83ac14e77669a2964784c3460834bd161445e",
+      "category": "EXECUTED",
+      "reason": "The source-bound Imperium’s Sword weapon profile is granted only to the assigned physical bearer.",
       "evidence": [
         "books/space-marines/v2/generated/roster-import.json",
         "books/space-marines/v2/roster-runtime.mjs",
-        "books/space-marines/v2/rule-clause-review.json"
+        "books/space-marines/v2/rule-clause-review.json",
+        "books/space-marines/v2/inline-weapon-roster-qa.mjs"
       ],
       "partial": false,
       "proof": {
-        "bindingFingerprint": "3301782e56ec21a2eac39ce4994831b76f80eac7e36bfdefbde0c47f29b901b1",
-        "capabilityFingerprint": "64d229cb96688714a9e7585dba7cfb39954c1d2f904cd9253c6c112118c1426c",
-        "operations": [],
+        "bindingFingerprint": "cd0a83028df12963c31d2bf54eef1ff0f76ee831756c49d380c3c463654458f9",
+        "capabilityFingerprint": "216877af0cefd352f9bcb24bbe83fcb67db6e3665c79521268b564b5bc444387",
+        "operations": [
+          "CONTRIBUTE_WEAPON_PROFILE"
+        ],
         "sourceFields": [
           [
             "title"
@@ -118035,11 +118094,21 @@
           ],
           [
             "eligibilityText"
+          ],
+          [
+            "inlineTableOccurrences",
+            0,
+            "text"
+          ],
+          [
+            "inlineTableOccurrences",
+            1,
+            "text"
           ]
         ],
         "clauseIds": [
-          "enhancement-sm-90b7ccf121e34215#text:19-47",
-          "enhancement-sm-90b7ccf121e34215#text:48-168"
+          "inline-weapon-contribution",
+          "enhancement-sm-90b7ccf121e34215#text:19-47"
         ],
         "conditions": [],
         "abilityPresence": false,
@@ -145823,9 +145892,14 @@
         ],
         [
           "text"
+        ],
+        [
+          "inlineTableOccurrences",
+          0,
+          "text"
         ]
       ],
-      "sourceFingerprint": "2bef9b8fede3e09f5767feeac7987fec784a0ffa39f97d834ce1ee569681355b",
+      "sourceFingerprint": "6e076da153a2f669a991d15ef49bb1ce84bca4145eed3025f435547ced3563ad",
       "category": "EXECUTED",
       "reason": "Provided canonical weapon profiles are bound by 12 exact physical equipment selections in native importer; no duplicate weapon effect is fabricated.",
       "evidence": [
@@ -145843,6 +145917,11 @@
             "title"
           ],
           [
+            "text"
+          ],
+          [
+            "inlineTableOccurrences",
+            0,
             "text"
           ]
         ],
@@ -145913,9 +145992,14 @@
         ],
         [
           "text"
+        ],
+        [
+          "inlineTableOccurrences",
+          0,
+          "text"
         ]
       ],
-      "sourceFingerprint": "7fa2d311e019f0205913988dc226727c042f54e33b096fad29e34e617c199a45",
+      "sourceFingerprint": "10f2934b1b141d8c64509ff35e50820c54d6ee34c323dca3b6465ea8dc33f07d",
       "category": "EXECUTED",
       "reason": "Provided canonical weapon profiles are bound by 2 exact physical equipment selections in native importer; no duplicate weapon effect is fabricated.",
       "evidence": [
@@ -145933,6 +146017,11 @@
             "title"
           ],
           [
+            "text"
+          ],
+          [
+            "inlineTableOccurrences",
+            0,
             "text"
           ]
         ],

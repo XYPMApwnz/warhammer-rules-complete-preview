@@ -201,7 +201,8 @@ export function mount(document, payload, options = {}) {
     canReveal:()=>contents?.controller.state.owner!=='controller',viewportTop:()=>header.getBoundingClientRect().bottom});
   let deferBookTerms=false;
   const linkTerms=node=>deferBookTerms?visibleTermLinks.defer(node):termLinker.link(node);
-  const rulePopups=createRulePopupPresenter({document,cards,payload,el,factValue,anchor,linkTerms});
+  const rulePopups=createRulePopupPresenter({document,cards,payload,el,factValue,anchor,linkTerms,
+    renderWeapon:(card,options)=>datasheets.renderWeapon(card,options)});
   const datasheets=createDatasheetPresenter({document,payload,cards,el,factValue,anchor,showDetail,lifecycle,assetBaseURL:options.assetBaseURL,
     linkTerms,
     renderCanonicalRule:card=>bookPresenter.accepts(card)||card.kind==='STRUCTURED_RULE_TABLE'
@@ -347,7 +348,7 @@ export function mount(document, payload, options = {}) {
       installDatasheetLayout(article,window,{lifecycle});
       return article;
     }
-    if(inDialog&&['PROFILE','WEAPON_PROFILE'].includes(card.kind)) {
+    if(card.kind==='WEAPON_PROFILE'||inDialog&&card.kind==='PROFILE') {
       const article=card.kind==='PROFILE'?datasheets.renderProfile(card,{instanceId,inDialog}):datasheets.renderWeapon(card,{instanceId,popup:true});
       article.classList.add('v2-card','v2-kind-'+card.kind);
       if(card.kind==='PROFILE')article.classList.add('unit-card','surface');

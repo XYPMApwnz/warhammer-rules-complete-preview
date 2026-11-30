@@ -1,7 +1,7 @@
 import {sourceSnapshot} from '../source-refs-v2/source-refs.mjs';
 import {enhancementTextParts} from './cosmetics.mjs';
 /** Actual V1 book templates adapted to canonical V2 fields. Presentation only. */
-import {hasSourceTableLayout, renderSourceTable} from './source-table.mjs';
+import {hasSourceTableLayout, renderSourceTable,inlineTableField} from './source-table.mjs';
 const bookKinds = new Set(['BOOK_USAGE_RULES','BOOK_USAGE','ARMY_RULE','ARMY_RULE_COMPONENT',
   'DETACHMENT','DETACHMENT_RULE','ENHANCEMENT','STRATAGEM','SOURCE_ERRATUM','SOURCE_UPDATE_REFERENCE']);
 const layoutPath=field=>field.presentationPath??field.source?.path;
@@ -36,6 +36,7 @@ export function createBookPresenter({document,payload,cards,el,factValue:makeFac
     const block=el('div',className);block.append(factValue('p',field));linkTerms(block);node.append(block);
   };
   const textPresentation=(card,field)=>{
+    field=inlineTableField(card,field,cards);
     // A source capture can contain a flattened table occurrence in its prose
     // as well as typed cells. Suppress only a complete duplicate display line;
     // keep the original fact/value/provenance and every structured cell intact.

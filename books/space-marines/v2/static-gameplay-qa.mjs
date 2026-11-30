@@ -16,6 +16,7 @@ import {createEffectiveCoreCatalog} from '../../core-rules/content/effective-cor
 import {formRoster} from '../../shared/roster-v2/context.mjs';
 import {projectInstanceCards,projectPersonalBook,projectFormedUnitCards} from '../../shared/army-book-app-v2/personal.mjs';
 import {projectAbilityPresentation} from '../../shared/army-book-app-v2/ability-presentation.mjs';
+import {runInlineWeaponRosterQA} from './inline-weapon-roster-qa.mjs';
 
 const clone=structuredClone,read=name=>parseProducerJSON(fs.readFileSync(new URL(name,import.meta.url),'utf8'));
 const sha=value=>createHash('sha256').update(value).digest('hex').toUpperCase();
@@ -31,7 +32,12 @@ for(const pin of review.originalExecutableRecords)assert.equal(sha(JSON.stringif
 for(const pin of review.originalTypedBindings)assert.equal(sha(JSON.stringify(declarations.find(row=>row.ruleId===pin.ruleId&&row.clauseId===pin.clauseId))),pin.sha256,'Existing typed lowering changed');
 assert.equal(review.originalExecutableRecords.length,147);assert.equal(review.originalTypedBindings.length,40);
 const originalKeys=new Set(review.originalTypedBindings.map(row=>row.ruleId+'::'+row.clauseId));
-assert.deepEqual(declarations.filter(row=>!originalKeys.has(row.ruleId+'::'+row.clauseId)).map(row=>row.ruleId+'::'+row.clauseId).sort(),
+assert.equal(review.cases.length,18,'Original static modifier case cohort must remain complete');
+assert.equal(review.inlineWeaponCases.length,1,'Exactly one separately reviewed inline contribution case');
+const inlineKeys=new Set(review.inlineWeaponCases.map(row=>row.ruleId+'::'+row.clauseId));
+assert.deepEqual([...inlineKeys],['enhancement-sm-90b7ccf121e34215::inline-weapon-contribution']);
+assert.deepEqual(declarations.filter(row=>!originalKeys.has(row.ruleId+'::'+row.clauseId)&&inlineKeys.has(row.ruleId+'::'+row.clauseId)).map(row=>row.ruleId+'::'+row.clauseId),[...inlineKeys]);
+assert.deepEqual(declarations.filter(row=>!originalKeys.has(row.ruleId+'::'+row.clauseId)&&!inlineKeys.has(row.ruleId+'::'+row.clauseId)).map(row=>row.ruleId+'::'+row.clauseId).sort(),
   review.cases.map(row=>row.ruleId+'::'+row.clauseId).sort(),'A new typed lowering lacks independent expectation');
 validateClauseReview(ledger,facts);
 readSpaceMarinesRosterCorrections({facts});
@@ -198,9 +204,13 @@ for(const [test,mutate]of [
  [review.cases.find(row=>row.clauseId==='angels-wrath-charge'),effect=>effect.unitScope='PHYSICAL']
 ]){const broken={book:clone(built.book),consumed:built.consumed};const clause=broken.book.entities.find(row=>row.id===test.ruleId).ruleContract.clauses.find(row=>row.id===test.clauseId);mutate(clause.rosterEffects[0]);
  assert.throws(()=>{const service=createSpaceMarinesRosterRuntime(broken);const state=fixture(test);service.load(state);assertExpected(service,state,test);});targetedMutations++;}
+// A contribution introduces a weapon occurrence and therefore has a separate
+// native lifecycle oracle; the original modifier runner and all18 cases above
+// retain their original preexisting-weapon assertions unchanged.
+const inlineWeaponCases=review.inlineWeaponCases.map(test=>runInlineWeaponRosterQA({built,test}));
 console.log(JSON.stringify({status:'PASS',originalCensus:review.originalCensus.classifications,updatedCensus:ledger.coverage.classifications,
  originalExecutableRowsPreserved:147,originalTypedBindingsPreserved:40,sourceReviewRows:review.originalTextClauseIds.length,...rawResult,
  newTypedLowerings:results.length,newPhysicalLowerings:review.physicalCases.length,newSourceExecutableRows:14,
  cases:results,negativeControls:negative,missingLoweringMutations:mutations,targetedMutations,formationChecks,stackedDetection:-6,
  physicalKaiusRuntimeAndGuide:'PASS',permanentDoctrineLifecycleChecks:permanentChecks,
- sourceScopesReviewed:2,chapterKeywordsUnresolved:26,constructedFixtures:true,realNewRecruitExportTested:false,browserAcceptance:'NOT_RUN'}));
+ sourceScopesReviewed:2,chapterKeywordsUnresolved:26,inlineWeaponCases,constructedFixtures:true,realNewRecruitExportTested:false,browserAcceptance:'NOT_RUN'}));

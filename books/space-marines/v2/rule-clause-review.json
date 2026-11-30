@@ -3,7 +3,7 @@
   "bookId": "space-marines",
   "reviewAuthority": "EXISTING_ACCEPTED_RAW_AND_OFFICIAL_SOURCE_FOUNDATION_NOT_RUNTIME_OR_GENERATED_CONTRACTS",
   "reviewedAt": "2026-10-20",
-  "factualFingerprint": "024841EF613FFFEFC101875CEA900EA6D02EF9F4B79765D96B483C35E606866F",
+  "factualFingerprint": "5F39DAF0B15968E1D96B0D6A64DFE25E829020AB1D1EB53F91C5BEC461281778",
   "scope": "Stage 4D targeted static gameplay review over the unchanged Stage 4B source-clause census; original source fields and canonical identities retained.",
   "reviewMethod": "Persistent source owners are Stage 2A identities. Clause addresses are immutable accepted source field ranges guarded by field and quote fingerprints, not new canonical entity identities. Sentence boundaries are transcription locators only, never effect inference. Source layout headings and three nested overlaps are separately accounted. Executable statuses require actual typed binding and runtime evidence before promotion.",
   "sourceEvidence": [
@@ -33,11 +33,11 @@
       "STRATAGEM": 336
     },
     "classifications": {
-      "EXECUTABLE_PROVEN": 161,
-      "TEXT_ONLY_SOURCE_BACKED": 1072,
+      "EXECUTABLE_PROVEN": 162,
+      "TEXT_ONLY_SOURCE_BACKED": 1071,
       "NOT_PROVEN": 0
     },
-    "nativeWeaponProfiles": 386,
+    "nativeWeaponProfiles": 387,
     "nativeWeaponAbilityOccurrences": 445,
     "notCountedAsAdditionalEffects": "Model/weapon numeric facts and native weapon tokens are retained in nativeWeaponInventory; they are not new independent source rule clauses. Wargear choice/caps/replacement legality is outside V2 gameplay scope. UNIT/DETACHMENT structural records do not become artificial effect clauses. Deathwatch records remain outside Space Marines ownership.",
     "denominatorMeaning": "Literal operative source clauses, including applicability/recipient/timing/limit clauses and native references. This is not a count of independent numeric operations. Embedded Enhancement weapon table is one complete grant; layout introductions, examples and duplicate nested text are not counted.",
@@ -73,8 +73,8 @@
         "NOT_PROVEN": 0
       },
       "ENHANCEMENT": {
-        "EXECUTABLE_PROVEN": 27,
-        "TEXT_ONLY_SOURCE_BACKED": 103,
+        "EXECUTABLE_PROVEN": 28,
+        "TEXT_ONLY_SOURCE_BACKED": 102,
         "NOT_PROVEN": 0
       },
       "INVULNERABLE_SAVE": {
@@ -113,8 +113,8 @@
         "NOT_PROVEN": 0
       }
     },
-    "reviewedTypedLowerings": 58,
-    "fullyCoveredTypedSourceClauses": 54,
+    "reviewedTypedLowerings": 59,
+    "fullyCoveredTypedSourceClauses": 55,
     "nativeExecutableReferenceClauses": 73,
     "nativeExecutableSaveClauses": 33,
     "partialLoweringSourceClauses": 14,
@@ -21024,15 +21024,23 @@
         "authority": "ACCEPTED_SECONDARY"
       },
       "officialFieldProvenance": {},
-      "status": "TEXT_ONLY_SOURCE_BACKED",
-      "classification": "TEXT_ONLY_SOURCE_BACKED",
+      "status": "EXECUTABLE_PROVEN",
+      "classification": "EXECUTABLE_PROVEN",
       "recipientScope": "MODEL",
       "recipientScopeText": "This model has the following weapon:",
       "recipientProfileIds": [],
       "activationConditions": "All timing, recipients, ranges, conditions, choice, alternatives, limits and durations in contextQuote remain binding. No battle-state condition is assumed true.",
       "operationCandidates": [],
-      "executionEvidence": null,
-      "explanation": "Accepted source text is retained. This exact source clause has no independently verified executable binding in this review yet. TEXT_ONLY does not assert that the clause is conditional or that automation is out of product scope.",
+      "executionEvidence": {
+        "kind": "TYPED_EFFECT",
+        "contractId": "enhancement-sm-90b7ccf121e34215",
+        "clauseIds": [
+          "inline-weapon-contribution"
+        ],
+        "source": "books/space-marines/v2/static-gameplay-review.json",
+        "runtimeQA": "books/space-marines/v2/inline-weapon-roster-qa.mjs"
+      },
+      "explanation": "Accepted inline weapon row independently owns canonical WEAPON_PROFILE weapon-sm-a6208152793e4b34. The existing CONTRIBUTE_WEAPON_PROFILE binds this complete grant to exactly the selected physical MODEL; independent source, removal and isolation QA is books/space-marines/v2/inline-weapon-qa.py and inline-weapon-roster-qa.mjs.",
       "clauseRole": "SOURCE_MECHANICAL_CLAUSE"
     },
     {
@@ -78042,6 +78050,24 @@
         "sha256": "66E115EF9E2DC6E3336A3C1B8F3331EB4B92493DDA1D1B9B59133E8CCA07291D",
         "pointer": "/html/body/div/div[1]/div[3]/div[2]/div[2]/div[2]/div[1]/table/tbody[3]/tr[2]",
         "sourceEntityId": "sm-source-6c9f0b55955a4072",
+        "authority": "ACCEPTED_SECONDARY"
+      },
+      "status": "NATIVE_SOURCE_FACTS_NOT_ADDITIONAL_EXECUTABLE_CLAUSES"
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34",
+      "ownerId": "enhancement-sm-90b7ccf121e34215",
+      "field": [
+        "abilities"
+      ],
+      "abilities": [],
+      "sourceWeaponCellText": "Imperium’s Sword",
+      "provenance": {
+        "sourceId": "space-marines-waha-11e-2026-10-20",
+        "document": "books/space-marines/v2/sources/raw/wahapedia-space-marines-main.html",
+        "sha256": "DD7420597CCC235859B9326F146964746EFFBC8A48752DA4D622BC99DEE1BED7",
+        "pointer": "/html/body/div/div[1]/div[3]/div[8]/div[3]/div[3]/div[1]/table/tbody[2]/tr/td/div[2]/table/tbody[3]/tr[2]",
+        "sourceEntityId": "sm-source-a88dceba04ec4d1f",
         "authority": "ACCEPTED_SECONDARY"
       },
       "status": "NATIVE_SOURCE_FACTS_NOT_ADDITIONAL_EXECUTABLE_CLAUSES"

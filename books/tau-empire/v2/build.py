@@ -145,8 +145,25 @@ def collect(source_bindings=None, enrollment=None):
             continue
         add(item['sourceId'],item['class'],None,item)
     for binding in source_bindings['drones']:
-        add(binding['sourceId'],'EQUIPMENT_RULE',None,{'title':binding['title'],'text':bound_text(binding),
-            'scope':'MODEL_BEARER','tokensAreModels':False,'weaponIds':[w['sourceId'] for w in binding['weapons']]})
+        text = bound_text(binding)
+        tables = {}
+        for weapon in binding['weapons']:
+            row = tree_node(weapon)
+            owners = row.getroottree().xpath(binding['xpath'])
+            table = row.xpath('ancestor::table[contains(concat(" ",normalize-space(@class)," ")," wTable ")][1]')
+            if weapon['document'] != binding['document'] or len(owners) != 1 or len(table) != 1 or owners[0] not in table[0].iterancestors():
+                raise ValueError('Weapon table is not inside its bound equipment owner: '+weapon['sourceId'])
+            location = table[0].getroottree().getpath(table[0])
+            occurrence = tables.setdefault(location, {'field':['text'], 'text':body(table[0]), 'weaponIds':[]})
+            occurrence['weaponIds'].append(weapon['sourceId'])
+        for occurrence in tables.values():
+            if not occurrence['text'] or text.count(occurrence['text']) != 1:
+                raise ValueError('Missing/ambiguous bound equipment table text: '+binding['sourceId'])
+        data = {'title':binding['title'],'text':text,
+            'scope':'MODEL_BEARER','tokensAreModels':False,'weaponIds':[w['sourceId'] for w in binding['weapons']]}
+        if tables:
+            data['inlineTableOccurrences'] = list(tables.values())
+        add(binding['sourceId'],'EQUIPMENT_RULE',None,data)
         for w in binding['weapons']:
             node = tree_node(w)
             cells = [norm(e.text_content()) for e in node.xpath('./td')]

@@ -2,11 +2,12 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {parseProducerJSON} from '../../shared/source-refs-v2/producer-io.mjs';
 import {declarations,pendingPhysicalBindings,unsupportedPresentationClauses} from './rule-contract-declarations.mjs';
 import {nativeAbilityReview,nativeInvulnerableReview} from './native-ability-bindings.mjs';
 import {physicalStaticBindings} from './roster-static-model-bindings.mjs';
 
-const read=name=>JSON.parse(fs.readFileSync(new URL(name,import.meta.url),'utf8'));
+const read=name=>parseProducerJSON(fs.readFileSync(new URL(name,import.meta.url),'utf8'));
 const sha=value=>createHash('sha256').update(value).digest('hex').toUpperCase();
 const supplemental=new Set(['PSYCHIC ABILITIES','TRANSPORT','SUPREME COMMANDER']);
 const kinds=new Set(['DATASHEET_ABILITY','RULE_REFERENCE','INVULNERABLE_SAVE','ARMY_RULE',

@@ -43,3 +43,11 @@
 .v2-book-surface :is(button,a,input,select,textarea,summary):focus-visible { outline:2px solid var(--v2-control-focus); outline-offset:3px; }
 
 .term-popup .reference-header { padding-right:44px; }
+
+/* Source-bound weapon profiles keep the same six columns in all references. */
+.v1-reference-article .popup-weapon-table { width:100%; table-layout:fixed; border-collapse:collapse; margin:12px 0; }
+.v1-reference-article .popup-weapon-table :is(th,td) { padding:8px 3px; text-align:center; border:1px solid var(--book-control-line,#565b3b); }
+.v1-reference-article .popup-weapon-table th { font-size:11px; text-transform:uppercase; }
+.v1-reference-article .popup-weapon-table td { font-weight:700; white-space:nowrap; }
+.v1-reference-article .weapon-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.v1-reference-article .weapon-tag { padding:2px 5px; border:1px solid var(--book-control-line,#565b3b); font-size:12px; }

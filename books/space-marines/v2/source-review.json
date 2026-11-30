@@ -18,7 +18,7 @@
           },
           {
             "path": "books/space-marines/v2/build.py",
-            "sha256": "09fc3f8ea1317111df0575f9d5fa0d0b86d20cf2de4c79094ee36735b9f872d1"
+            "sha256": "1d71ebe0a8ed9449e3f662ba0ca3df666a63675c9b9e229a0e9989c2ec2dc7d1"
           },
           {
             "path": "books/space-marines/v2/foundation-qa.py",
@@ -26,7 +26,7 @@
           },
           {
             "path": "books/space-marines/v2/identity-bindings.json",
-            "sha256": "1d4d99af3f16eec5ee55bfe05309083ebb816a80348267951892205014114f6f"
+            "sha256": "fd926f597e5e40c38e1e23461884514f8f87ac40d7236ff991aabb12c5f6e1b8"
           },
           {
             "path": "books/space-marines/v2/mfm-identity-candidates.json",
@@ -46,11 +46,11 @@
           },
           {
             "path": "books/space-marines/v2/raw-inventory-qa.py",
-            "sha256": "98d10032ada8904bf0921769b984552e2fe7a19764076a41bbccf6815d71dad1"
+            "sha256": "ebda56bffa51a83c450149fc4bbab4d0cec6c520352f8967dab938c4fd5e40dc"
           },
           {
             "path": "books/space-marines/v2/source-bindings.json",
-            "sha256": "5c0c0df112a42f7367f3bb822c0b691209942f5bbd5ed3be4bc85ff9854bf98d"
+            "sha256": "933f1681769bcb497e4a12826d16654fec0aab5fc2125155402695417da2483a"
           },
           {
             "path": "books/space-marines/v2/source-issues.json",
@@ -13797,7 +13797,7 @@
           "canonicalId": "enhancement-sm-90b7ccf121e34215",
           "kind": "ENHANCEMENT",
           "owner": "detachment-sm-c8f2ae568f594e1b",
-          "fingerprint": "fa2a016f1c3b40308beb7b25d0269d8869780f7e3ebd166502663290cc1ecc6c",
+          "fingerprint": "490ae766d57c671b487678ddcb2633dc9483a48cc6e048fc87a3524caf56c92d",
           "provenance": {
             "canonicalFactId": "enhancement-sm-90b7ccf121e34215",
             "sha256": "09d94de2840c7058d762b6c8185a0f83739154b3c776ad75f63e75f9a86c4753",
@@ -65206,6 +65206,44 @@
               }
             }
           ]
+        },
+        {
+          "canonicalId": "weapon-sm-a6208152793e4b34",
+          "kind": "WEAPON_PROFILE",
+          "owner": "enhancement-sm-90b7ccf121e34215",
+          "fingerprint": "ac9cf9cde60335c5471345705219dc8fc5d7e5de5478db4dd13ff3f38b401963",
+          "provenance": {
+            "canonicalFactId": "weapon-sm-a6208152793e4b34",
+            "sha256": "d394cbad3777aec3fd10b7bc6f666f9a1cf2d772a16a465f02e123fa83493b55",
+            "sourceIds": [
+              "space-marines-waha-11e-2026-10-20"
+            ]
+          },
+          "clauses": [
+            {
+              "id": "weapon-sm-a6208152793e4b34::unverified-source-block",
+              "canonicalId": "weapon-sm-a6208152793e4b34",
+              "owner": "enhancement-sm-90b7ccf121e34215",
+              "classification": "UNVERIFIED",
+              "sourceIdentity": {
+                "sourceEntityId": "sm-source-a88dceba04ec4d1f",
+                "document": "books/space-marines/v2/sources/raw/wahapedia-space-marines-main.html",
+                "pointer": "/html/body/div/div[1]/div[3]/div[8]/div[3]/div[3]/div[1]/table/tbody[2]/tr/td/div[2]/table/tbody[3]/tr[2]"
+              },
+              "semanticClauseIdentity": "weapon-sm-a6208152793e4b34::source-block-not-semantically-certified",
+              "explanation": "Full factual source block retained and independently raw-compared. Semantic effects/clauses and execution are not certified at Stage2A.",
+              "recipient": {
+                "scope": "SOURCE_DECLARATION_ONLY"
+              },
+              "activationConditions": {
+                "reviewStatus": "NOT_PROVEN_FOR_EXECUTION"
+              },
+              "reviewReference": {
+                "kind": "STAGE2A_STRUCTURAL_SOURCE_ENROLLMENT",
+                "path": "books/space-marines/v2/source-bindings.json"
+              }
+            }
+          ]
         }
       ],
       "orphanClauses": []
@@ -65221,7 +65259,7 @@
           },
           {
             "path": "books/space-marines/v2/build.py",
-            "sha256": "09fc3f8ea1317111df0575f9d5fa0d0b86d20cf2de4c79094ee36735b9f872d1"
+            "sha256": "1d71ebe0a8ed9449e3f662ba0ca3df666a63675c9b9e229a0e9989c2ec2dc7d1"
           },
           {
             "path": "books/space-marines/v2/foundation-qa.py",
@@ -65229,7 +65267,7 @@
           },
           {
             "path": "books/space-marines/v2/identity-bindings.json",
-            "sha256": "1d4d99af3f16eec5ee55bfe05309083ebb816a80348267951892205014114f6f"
+            "sha256": "fd926f597e5e40c38e1e23461884514f8f87ac40d7236ff991aabb12c5f6e1b8"
           },
           {
             "path": "books/space-marines/v2/mfm-identity-candidates.json",
@@ -65249,11 +65287,11 @@
           },
           {
             "path": "books/space-marines/v2/raw-inventory-qa.py",
-            "sha256": "98d10032ada8904bf0921769b984552e2fe7a19764076a41bbccf6815d71dad1"
+            "sha256": "ebda56bffa51a83c450149fc4bbab4d0cec6c520352f8967dab938c4fd5e40dc"
           },
           {
             "path": "books/space-marines/v2/source-bindings.json",
-            "sha256": "5c0c0df112a42f7367f3bb822c0b691209942f5bbd5ed3be4bc85ff9854bf98d"
+            "sha256": "933f1681769bcb497e4a12826d16654fec0aab5fc2125155402695417da2483a"
           },
           {
             "path": "books/space-marines/v2/source-issues.json",

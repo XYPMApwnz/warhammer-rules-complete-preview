@@ -35,11 +35,11 @@
     "blood-angels"
   ],
   "counts": {
-    "total": 7601,
+    "total": 7602,
     "standalone": 1201,
-    "scopedChildren": 6400,
+    "scopedChildren": 6401,
     "byDomain": {
-      "ARMY": 7060,
+      "ARMY": 7061,
       "CORE": 383,
       "MFM": 2,
       "MISSIONS": 156
@@ -64,7 +64,7 @@
       "ARMY:UNIT": 357,
       "ARMY:WARGEAR_OPTION": 431,
       "ARMY:WEAPON_PROFILE_SELECTION": 8,
-      "ARMY:WEAPON_PROFILE": 1579,
+      "ARMY:WEAPON_PROFILE": 1580,
       "ARMY:ABILITY": 306,
       "ARMY:COMPOSITION_MEMBER": 373,
       "ARMY:SOURCE_RELATION": 60,
@@ -211971,7 +211971,7 @@
       "recordType": "UPDATE",
       "label": "Lord Discordant on Helstalker",
       "aliases": [],
-      "searchableContent": "already_effective\ndatasheet-lord-discordant-on-helstalker:profile:1\ndatasheet-lord-discordant-on-helstalker:section:1:block:0:text\ndatasheet-lord-discordant-on-helstalker:section:1:block:1:text\ndatasheet-lord-discordant-on-helstalker:weapon:6\nLord Discordant on Helstalker\nLord Discordant on Helstalker ▪ Move characteristic: Change to 14\". ▪ Invulnerable save: Change to 4+. ▪ Corrupt Machine Spirits ability: Change to ‘At the start of your Shooting phase, select one visible enemy VEHICLE unit within 12\" of this model and roll one D6: on a 2‑3, that enemy unit suffers D3 mortal wounds; on a 4‑5, that enemy unit suffers 3 mortal wounds; on a 6, that enemy unit suffers D3+3 mortal wounds.’ ▪ Spirit Thief ability: Change to ‘At the start of your Shooting phase, select one visible enemy VEHICLE unit. Until the end of the phase, each time a friendly HERETIC ASTARTESmodel makes an attack that targets that unit, re‑roll a Wound roll of 1.’ ▪ Impaler chainglaive weapon profile: change to: Impaler Chainglaive [LANCE] RANGE A WS S AP D Melee 5 2+ 8 ‑3 3",
+      "searchableContent": "‑3\n2+\n3\n5\n8\nA\nalready_effective\nAP\nD\ndatasheet-lord-discordant-on-helstalker:profile:1\ndatasheet-lord-discordant-on-helstalker:section:1:block:0:text\ndatasheet-lord-discordant-on-helstalker:section:1:block:1:text\ndatasheet-lord-discordant-on-helstalker:weapon:6\nImpaler Chainglaive [LANCE]\nImpaler Chainglaive [LANCE] RANGE A WS S AP D Melee 5 2+ 8 ‑3 3\ninstruction\nLord Discordant on Helstalker\nLord Discordant on Helstalker ▪ Move characteristic: Change to 14\". ▪ Invulnerable save: Change to 4+. ▪ Corrupt Machine Spirits ability: Change to ‘At the start of your Shooting phase, select one visible enemy VEHICLE unit within 12\" of this model and roll one D6: on a 2‑3, that enemy unit suffers D3 mortal wounds; on a 4‑5, that enemy unit suffers 3 mortal wounds; on a 6, that enemy unit suffers D3+3 mortal wounds.’ ▪ Spirit Thief ability: Change to ‘At the start of your Shooting phase, select one visible enemy VEHICLE unit. Until the end of the phase, each time a friendly HERETIC ASTARTESmodel makes an attack that targets that unit, re‑roll a Wound roll of 1.’ ▪ Impaler chainglaive weapon profile: change to: Impaler Chainglaive [LANCE] RANGE A WS S AP D Melee 5 2+ 8 ‑3 3\nMelee\nRANGE\nS\nWS",
       "parent": null,
       "canonicalReferences": [
         {
@@ -212027,6 +212027,135 @@
           "datasheet-lord-discordant-on-helstalker:section:1:block:1:text",
           "datasheet-lord-discordant-on-helstalker:weapon:6"
         ],
+        "tables": [
+          {
+            "rows": [
+              [
+                "Impaler Chainglaive [LANCE]"
+              ],
+              [
+                "RANGE",
+                "A",
+                "WS",
+                "S",
+                "AP",
+                "D"
+              ],
+              [
+                "Melee",
+                "5",
+                "2+",
+                "8",
+                "‑3",
+                "3"
+              ]
+            ],
+            "cells": [
+              {
+                "row": 0,
+                "column": 0,
+                "rowSpan": 1,
+                "columnSpan": 6,
+                "header": false
+              },
+              {
+                "row": 1,
+                "column": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 4,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 5,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 2,
+                "column": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 4,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 5,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              }
+            ]
+          }
+        ],
+        "inlineTableOccurrences": [
+          {
+            "field": [
+              "instruction"
+            ],
+            "text": "Impaler Chainglaive [LANCE] RANGE A WS S AP D Melee 5 2+ 8 ‑3 3",
+            "tableIndexes": [
+              0
+            ]
+          }
+        ],
         "id": "official-update-28",
         "title": "Lord Discordant on Helstalker",
         "canonicalData": {
@@ -212038,6 +212167,135 @@
             "datasheet-lord-discordant-on-helstalker:section:1:block:0:text",
             "datasheet-lord-discordant-on-helstalker:section:1:block:1:text",
             "datasheet-lord-discordant-on-helstalker:weapon:6"
+          ],
+          "tables": [
+            {
+              "rows": [
+                [
+                  "Impaler Chainglaive [LANCE]"
+                ],
+                [
+                  "RANGE",
+                  "A",
+                  "WS",
+                  "S",
+                  "AP",
+                  "D"
+                ],
+                [
+                  "Melee",
+                  "5",
+                  "2+",
+                  "8",
+                  "‑3",
+                  "3"
+                ]
+              ],
+              "cells": [
+                {
+                  "row": 0,
+                  "column": 0,
+                  "rowSpan": 1,
+                  "columnSpan": 6,
+                  "header": false
+                },
+                {
+                  "row": 1,
+                  "column": 0,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 1,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 2,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 3,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 4,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 5,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 2,
+                  "column": 0,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 1,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 2,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 3,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 4,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 5,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                }
+              ]
+            }
+          ],
+          "inlineTableOccurrences": [
+            {
+              "field": [
+                "instruction"
+              ],
+              "text": "Impaler Chainglaive [LANCE] RANGE A WS S AP D Melee 5 2+ 8 ‑3 3",
+              "tableIndexes": [
+                0
+              ]
+            }
           ]
         }
       },
@@ -212175,7 +212433,7 @@
       "recordType": "UPDATE",
       "label": "Vashtorr the Arkifane",
       "aliases": [],
-      "searchableContent": "already_effective\ndatasheet-vashtorr-the-arkifane:section:1:block:0:text\ndatasheet-vashtorr-the-arkifane:section:1:block:1:text\ndatasheet-vashtorr-the-arkifane:section:1:block:2:text\ndatasheet-vashtorr-the-arkifane:weapon:2\ndatasheet-vashtorr-the-arkifane:weapon:3\nVashtorr the Arkifane\nVashtorr the Arkifane ▪ Abilities section: add ‘Indentured Daemon Engines: While this model is within 3\" of one or more friendly DAEMON VEHICLE units, this model has the Lone Operative ability.’ ▪ Reorder Reality ability: change to 'Each time an enemy unit within 18\" of this model targets this model, subtract 1 from the Hit roll and, until the end of the phase, that enemy unit’s ranged weapons have the [HAZARDOUS] ability.’ ▪ Unholy Mechanisms ability: change to 'While a friendly DAEMON VEHICLE unit is within 6\" of this model, add 2 to the Strength characteristic of weapons equipped by models in that unit.’ ▪ Vashtorr’s hammer weapon profile: change to: Vashtorr's Hammer - Strike [ANTI-VEHICLE 4+, DEVASTATING WOUNDS] RANGE A WS S AP D Melee 6 2+ 14 ‑3 3 Vashtorr's Hammer - Sweep [ANTI-VEHICLE 4+, DEVASTATING WOUNDS] RANGE A WS S AP D Melee 12 2+ 8 ‑1 2",
+      "searchableContent": "‑1\n‑3\n12\n14\n2\n2+\n3\n6\n8\nA\nalready_effective\nAP\nD\ndatasheet-vashtorr-the-arkifane:section:1:block:0:text\ndatasheet-vashtorr-the-arkifane:section:1:block:1:text\ndatasheet-vashtorr-the-arkifane:section:1:block:2:text\ndatasheet-vashtorr-the-arkifane:weapon:2\ndatasheet-vashtorr-the-arkifane:weapon:3\ninstruction\nMelee\nRANGE\nS\nVashtorr the Arkifane\nVashtorr the Arkifane ▪ Abilities section: add ‘Indentured Daemon Engines: While this model is within 3\" of one or more friendly DAEMON VEHICLE units, this model has the Lone Operative ability.’ ▪ Reorder Reality ability: change to 'Each time an enemy unit within 18\" of this model targets this model, subtract 1 from the Hit roll and, until the end of the phase, that enemy unit’s ranged weapons have the [HAZARDOUS] ability.’ ▪ Unholy Mechanisms ability: change to 'While a friendly DAEMON VEHICLE unit is within 6\" of this model, add 2 to the Strength characteristic of weapons equipped by models in that unit.’ ▪ Vashtorr’s hammer weapon profile: change to: Vashtorr's Hammer - Strike [ANTI-VEHICLE 4+, DEVASTATING WOUNDS] RANGE A WS S AP D Melee 6 2+ 14 ‑3 3 Vashtorr's Hammer - Sweep [ANTI-VEHICLE 4+, DEVASTATING WOUNDS] RANGE A WS S AP D Melee 12 2+ 8 ‑1 2\nVashtorr's Hammer - Strike [ANTI-VEHICLE 4+, DEVASTATING WOUNDS]\nVashtorr's Hammer - Strike [ANTI-VEHICLE 4+, DEVASTATING WOUNDS] RANGE A WS S AP D Melee 6 2+ 14 ‑3 3\nVashtorr's Hammer - Sweep [ANTI-VEHICLE 4+, DEVASTATING WOUNDS]\nVashtorr's Hammer - Sweep [ANTI-VEHICLE 4+, DEVASTATING WOUNDS] RANGE A WS S AP D Melee 12 2+ 8 ‑1 2\nWS",
       "parent": null,
       "canonicalReferences": [
         {
@@ -212238,6 +212496,260 @@
           "datasheet-vashtorr-the-arkifane:weapon:2",
           "datasheet-vashtorr-the-arkifane:weapon:3"
         ],
+        "tables": [
+          {
+            "rows": [
+              [
+                "Vashtorr's Hammer - Strike [ANTI-VEHICLE 4+, DEVASTATING WOUNDS]"
+              ],
+              [
+                "RANGE",
+                "A",
+                "WS",
+                "S",
+                "AP",
+                "D"
+              ],
+              [
+                "Melee",
+                "6",
+                "2+",
+                "14",
+                "‑3",
+                "3"
+              ]
+            ],
+            "cells": [
+              {
+                "row": 0,
+                "column": 0,
+                "rowSpan": 1,
+                "columnSpan": 6,
+                "header": false
+              },
+              {
+                "row": 1,
+                "column": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 4,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 5,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 2,
+                "column": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 4,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 5,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              }
+            ]
+          },
+          {
+            "rows": [
+              [
+                "Vashtorr's Hammer - Sweep [ANTI-VEHICLE 4+, DEVASTATING WOUNDS]"
+              ],
+              [
+                "RANGE",
+                "A",
+                "WS",
+                "S",
+                "AP",
+                "D"
+              ],
+              [
+                "Melee",
+                "12",
+                "2+",
+                "8",
+                "‑1",
+                "2"
+              ]
+            ],
+            "cells": [
+              {
+                "row": 0,
+                "column": 0,
+                "rowSpan": 1,
+                "columnSpan": 6,
+                "header": false
+              },
+              {
+                "row": 1,
+                "column": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 4,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 1,
+                "column": 5,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": true
+              },
+              {
+                "row": 2,
+                "column": 0,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 1,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 2,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 3,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 4,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              },
+              {
+                "row": 2,
+                "column": 5,
+                "rowSpan": 1,
+                "columnSpan": 1,
+                "header": false
+              }
+            ]
+          }
+        ],
+        "inlineTableOccurrences": [
+          {
+            "field": [
+              "instruction"
+            ],
+            "text": "Vashtorr's Hammer - Strike [ANTI-VEHICLE 4+, DEVASTATING WOUNDS] RANGE A WS S AP D Melee 6 2+ 14 ‑3 3",
+            "tableIndexes": [
+              0
+            ]
+          },
+          {
+            "field": [
+              "instruction"
+            ],
+            "text": "Vashtorr's Hammer - Sweep [ANTI-VEHICLE 4+, DEVASTATING WOUNDS] RANGE A WS S AP D Melee 12 2+ 8 ‑1 2",
+            "tableIndexes": [
+              1
+            ]
+          }
+        ],
         "id": "official-update-30",
         "title": "Vashtorr the Arkifane",
         "canonicalData": {
@@ -212250,6 +212762,260 @@
             "datasheet-vashtorr-the-arkifane:section:1:block:2:text",
             "datasheet-vashtorr-the-arkifane:weapon:2",
             "datasheet-vashtorr-the-arkifane:weapon:3"
+          ],
+          "tables": [
+            {
+              "rows": [
+                [
+                  "Vashtorr's Hammer - Strike [ANTI-VEHICLE 4+, DEVASTATING WOUNDS]"
+                ],
+                [
+                  "RANGE",
+                  "A",
+                  "WS",
+                  "S",
+                  "AP",
+                  "D"
+                ],
+                [
+                  "Melee",
+                  "6",
+                  "2+",
+                  "14",
+                  "‑3",
+                  "3"
+                ]
+              ],
+              "cells": [
+                {
+                  "row": 0,
+                  "column": 0,
+                  "rowSpan": 1,
+                  "columnSpan": 6,
+                  "header": false
+                },
+                {
+                  "row": 1,
+                  "column": 0,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 1,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 2,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 3,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 4,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 5,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 2,
+                  "column": 0,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 1,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 2,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 3,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 4,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 5,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                }
+              ]
+            },
+            {
+              "rows": [
+                [
+                  "Vashtorr's Hammer - Sweep [ANTI-VEHICLE 4+, DEVASTATING WOUNDS]"
+                ],
+                [
+                  "RANGE",
+                  "A",
+                  "WS",
+                  "S",
+                  "AP",
+                  "D"
+                ],
+                [
+                  "Melee",
+                  "12",
+                  "2+",
+                  "8",
+                  "‑1",
+                  "2"
+                ]
+              ],
+              "cells": [
+                {
+                  "row": 0,
+                  "column": 0,
+                  "rowSpan": 1,
+                  "columnSpan": 6,
+                  "header": false
+                },
+                {
+                  "row": 1,
+                  "column": 0,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 1,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 2,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 3,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 4,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 1,
+                  "column": 5,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": true
+                },
+                {
+                  "row": 2,
+                  "column": 0,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 1,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 2,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 3,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 4,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                },
+                {
+                  "row": 2,
+                  "column": 5,
+                  "rowSpan": 1,
+                  "columnSpan": 1,
+                  "header": false
+                }
+              ]
+            }
+          ],
+          "inlineTableOccurrences": [
+            {
+              "field": [
+                "instruction"
+              ],
+              "text": "Vashtorr's Hammer - Strike [ANTI-VEHICLE 4+, DEVASTATING WOUNDS] RANGE A WS S AP D Melee 6 2+ 14 ‑3 3",
+              "tableIndexes": [
+                0
+              ]
+            },
+            {
+              "field": [
+                "instruction"
+              ],
+              "text": "Vashtorr's Hammer - Sweep [ANTI-VEHICLE 4+, DEVASTATING WOUNDS] RANGE A WS S AP D Melee 12 2+ 8 ‑1 2",
+              "tableIndexes": [
+                1
+              ]
+            }
           ]
         }
       },
@@ -419435,7 +420201,7 @@
       "recordType": "ENHANCEMENT",
       "label": "Imperium's Sword",
       "aliases": [],
-      "searchableContent": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3\nENHANCEMENT\nImperium's Sword\nMODEL\nUNVERIFIED",
+      "searchableContent": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3\neligibilityText\nENHANCEMENT\nImperium's Sword\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3\nMODEL\ntext\nUNVERIFIED\nweapon-sm-a6208152793e4b34",
       "parent": {
         "domain": "ARMY",
         "canonicalId": "detachment-sm-c8f2ae568f594e1b"
@@ -419443,9 +420209,27 @@
       "canonicalReferences": [
         {
           "domain": "ARMY",
+          "id": "army::space-marines::weapon_profile::enhancement-sm-90b7ccf121e34215::weapon-sm-a6208152793e4b34",
+          "canonicalId": "weapon-sm-a6208152793e4b34",
+          "relationType": "inlineTableOccurrences/0/weaponIds/0"
+        },
+        {
+          "domain": "ARMY",
+          "id": "army::space-marines::weapon_profile::enhancement-sm-90b7ccf121e34215::weapon-sm-a6208152793e4b34",
+          "canonicalId": "weapon-sm-a6208152793e4b34",
+          "relationType": "inlineTableOccurrences/1/weaponIds/0"
+        },
+        {
+          "domain": "ARMY",
           "id": "army::space-marines::detachment::detachment-sm-c8f2ae568f594e1b",
           "canonicalId": "detachment-sm-c8f2ae568f594e1b",
           "relationType": "OWNER"
+        },
+        {
+          "domain": "ARMY",
+          "id": "army::space-marines::weapon_profile::enhancement-sm-90b7ccf121e34215::weapon-sm-a6208152793e4b34",
+          "canonicalId": "weapon-sm-a6208152793e4b34",
+          "relationType": "weaponIds/0"
         }
       ],
       "currentness": {
@@ -419472,6 +420256,29 @@
         "scope": "MODEL",
         "eligibilityText": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
         "execution": "UNVERIFIED",
+        "inlineTableOccurrences": [
+          {
+            "field": [
+              "text"
+            ],
+            "text": "MELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
+            "weaponIds": [
+              "weapon-sm-a6208152793e4b34"
+            ]
+          },
+          {
+            "field": [
+              "eligibilityText"
+            ],
+            "text": "MELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
+            "weaponIds": [
+              "weapon-sm-a6208152793e4b34"
+            ]
+          }
+        ],
+        "weaponIds": [
+          "weapon-sm-a6208152793e4b34"
+        ],
         "id": "enhancement-sm-90b7ccf121e34215",
         "canonicalData": {
           "title": "Imperium's Sword",
@@ -419479,7 +420286,30 @@
           "itemKind": "ENHANCEMENT",
           "scope": "MODEL",
           "eligibilityText": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
-          "execution": "UNVERIFIED"
+          "execution": "UNVERIFIED",
+          "inlineTableOccurrences": [
+            {
+              "field": [
+                "text"
+              ],
+              "text": "MELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
+              "weaponIds": [
+                "weapon-sm-a6208152793e4b34"
+              ]
+            },
+            {
+              "field": [
+                "eligibilityText"
+              ],
+              "text": "MELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
+              "weaponIds": [
+                "weapon-sm-a6208152793e4b34"
+              ]
+            }
+          ],
+          "weaponIds": [
+            "weapon-sm-a6208152793e4b34"
+          ]
         }
       },
       "contexts": [
@@ -503940,6 +504770,90 @@
       "presentation": {}
     },
     {
+      "id": "army::space-marines::weapon_profile::enhancement-sm-90b7ccf121e34215::weapon-sm-a6208152793e4b34",
+      "domain": "ARMY",
+      "recordType": "WEAPON_PROFILE",
+      "label": "Imperium’s Sword",
+      "aliases": [],
+      "searchableContent": "-3\n2+\n3\n6\n7\nENHANCEMENT_PROFILE_ONLY\nImperium’s Sword\nMelee",
+      "parent": {
+        "domain": "ARMY",
+        "canonicalId": "enhancement-sm-90b7ccf121e34215"
+      },
+      "canonicalReferences": [
+        {
+          "domain": "ARMY",
+          "id": "army::space-marines::enhancement::detachment-sm-c8f2ae568f594e1b::enhancement-sm-90b7ccf121e34215",
+          "canonicalId": "enhancement-sm-90b7ccf121e34215",
+          "relationType": "OWNER"
+        }
+      ],
+      "currentness": {
+        "publicationState": "CURRENT"
+      },
+      "provenance": {
+        "sourceId": "space-marines-waha-11e-2026-10-20",
+        "document": "books/space-marines/v2/sources/raw/wahapedia-space-marines-main.html",
+        "sha256": "DD7420597CCC235859B9326F146964746EFFBC8A48752DA4D622BC99DEE1BED7",
+        "pointer": "/html/body/div/div[1]/div[3]/div[8]/div[3]/div[3]/div[1]/table/tbody[2]/tr/td/div[2]/table/tbody[3]/tr[2]",
+        "sourceEntityId": "sm-source-a88dceba04ec4d1f",
+        "authority": "ACCEPTED_SECONDARY"
+      },
+      "sourceOwner": {
+        "domain": "ARMY",
+        "bookId": "space-marines",
+        "canonicalId": "weapon-sm-a6208152793e4b34",
+        "interface": "books/space-marines/v2/build.py#build().effective"
+      },
+      "facts": {
+        "name": "Imperium’s Sword",
+        "range": "Melee",
+        "attacks": "6",
+        "skill": "2+",
+        "strength": "7",
+        "ap": "-3",
+        "damage": "3",
+        "abilities": [],
+        "sourceWeaponCellText": "Imperium’s Sword",
+        "ownership": "ENHANCEMENT_PROFILE_ONLY",
+        "id": "weapon-sm-a6208152793e4b34",
+        "title": "Imperium’s Sword",
+        "canonicalData": {
+          "name": "Imperium’s Sword",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": "7",
+          "ap": "-3",
+          "damage": "3",
+          "abilities": [],
+          "sourceWeaponCellText": "Imperium’s Sword",
+          "ownership": "ENHANCEMENT_PROFILE_ONLY"
+        },
+        "a": "6",
+        "s": "7",
+        "d": "3"
+      },
+      "contexts": [
+        {
+          "effectiveBookId": "blood-angels",
+          "sourceBookId": "space-marines",
+          "parentUnitId": "enhancement-sm-90b7ccf121e34215"
+        },
+        {
+          "effectiveBookId": "dark-angels",
+          "sourceBookId": "space-marines",
+          "parentUnitId": "enhancement-sm-90b7ccf121e34215"
+        },
+        {
+          "effectiveBookId": "space-marines",
+          "sourceBookId": "space-marines",
+          "parentUnitId": "enhancement-sm-90b7ccf121e34215"
+        }
+      ],
+      "presentation": {}
+    },
+    {
       "id": "army::space-marines::weapon_profile::unit-sm-004d28cd5dca4a1e::weapon-sm-3d4330f813644002",
       "domain": "ARMY",
       "recordType": "WEAPON_PROFILE",
@@ -555873,9 +556787,15 @@
       "recordType": "EQUIPMENT_RULE",
       "label": "GUN DRONE",
       "aliases": [],
-      "searchableContent": "drone-gun-drone:weapon:1\nGUN DRONE\nGUN DRONE The bearer is equipped with the following ranged weapon: RANGED WEAPONS RANGE A BS S AP D Twin pulse carbine assault twin-linked Twin pulse carbine assault twin-linked 20\" 2 5+ 5 0 1\nMODEL_BEARER",
+      "searchableContent": "drone-gun-drone:weapon:1\nGUN DRONE\nGUN DRONE The bearer is equipped with the following ranged weapon: RANGED WEAPONS RANGE A BS S AP D Twin pulse carbine assault twin-linked Twin pulse carbine assault twin-linked 20\" 2 5+ 5 0 1\nMODEL_BEARER\nRANGED WEAPONS RANGE A BS S AP D Twin pulse carbine assault twin-linked Twin pulse carbine assault twin-linked 20\" 2 5+ 5 0 1\ntext",
       "parent": null,
       "canonicalReferences": [
+        {
+          "domain": "ARMY",
+          "id": "army::tau-empire::weapon_profile::drone-gun-drone::drone-gun-drone:weapon:1",
+          "canonicalId": "drone-gun-drone:weapon:1",
+          "relationType": "inlineTableOccurrences/0/weaponIds/0"
+        },
         {
           "domain": "ARMY",
           "id": "army::tau-empire::weapon_profile::drone-gun-drone::drone-gun-drone:weapon:1",
@@ -555908,6 +556828,17 @@
         "weaponIds": [
           "drone-gun-drone:weapon:1"
         ],
+        "inlineTableOccurrences": [
+          {
+            "field": [
+              "text"
+            ],
+            "text": "RANGED WEAPONS RANGE A BS S AP D Twin pulse carbine assault twin-linked Twin pulse carbine assault twin-linked 20\" 2 5+ 5 0 1",
+            "weaponIds": [
+              "drone-gun-drone:weapon:1"
+            ]
+          }
+        ],
         "id": "drone-gun-drone",
         "canonicalData": {
           "title": "GUN DRONE",
@@ -555916,6 +556847,17 @@
           "tokensAreModels": false,
           "weaponIds": [
             "drone-gun-drone:weapon:1"
+          ],
+          "inlineTableOccurrences": [
+            {
+              "field": [
+                "text"
+              ],
+              "text": "RANGED WEAPONS RANGE A BS S AP D Twin pulse carbine assault twin-linked Twin pulse carbine assault twin-linked 20\" 2 5+ 5 0 1",
+              "weaponIds": [
+                "drone-gun-drone:weapon:1"
+              ]
+            }
           ]
         }
       },
@@ -555982,9 +556924,15 @@
       "recordType": "EQUIPMENT_RULE",
       "label": "MISSILE DRONE",
       "aliases": [],
-      "searchableContent": "drone-missile-drone:weapon:1\nMISSILE DRONE\nMISSILE DRONE The bearer is equipped with the following ranged weapon: RANGED WEAPONS RANGE A BS S AP D Missile pod Missile pod 30\" 2 5+ 7 -1 2\nMODEL_BEARER",
+      "searchableContent": "drone-missile-drone:weapon:1\nMISSILE DRONE\nMISSILE DRONE The bearer is equipped with the following ranged weapon: RANGED WEAPONS RANGE A BS S AP D Missile pod Missile pod 30\" 2 5+ 7 -1 2\nMODEL_BEARER\nRANGED WEAPONS RANGE A BS S AP D Missile pod Missile pod 30\" 2 5+ 7 -1 2\ntext",
       "parent": null,
       "canonicalReferences": [
+        {
+          "domain": "ARMY",
+          "id": "army::tau-empire::weapon_profile::drone-missile-drone::drone-missile-drone:weapon:1",
+          "canonicalId": "drone-missile-drone:weapon:1",
+          "relationType": "inlineTableOccurrences/0/weaponIds/0"
+        },
         {
           "domain": "ARMY",
           "id": "army::tau-empire::weapon_profile::drone-missile-drone::drone-missile-drone:weapon:1",
@@ -556017,6 +556965,17 @@
         "weaponIds": [
           "drone-missile-drone:weapon:1"
         ],
+        "inlineTableOccurrences": [
+          {
+            "field": [
+              "text"
+            ],
+            "text": "RANGED WEAPONS RANGE A BS S AP D Missile pod Missile pod 30\" 2 5+ 7 -1 2",
+            "weaponIds": [
+              "drone-missile-drone:weapon:1"
+            ]
+          }
+        ],
         "id": "drone-missile-drone",
         "canonicalData": {
           "title": "MISSILE DRONE",
@@ -556025,6 +556984,17 @@
           "tokensAreModels": false,
           "weaponIds": [
             "drone-missile-drone:weapon:1"
+          ],
+          "inlineTableOccurrences": [
+            {
+              "field": [
+                "text"
+              ],
+              "text": "RANGED WEAPONS RANGE A BS S AP D Missile pod Missile pod 30\" 2 5+ 7 -1 2",
+              "weaponIds": [
+                "drone-missile-drone:weapon:1"
+              ]
+            }
           ]
         }
       },

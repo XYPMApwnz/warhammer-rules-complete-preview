@@ -1,5 +1,6 @@
 import {createGlobalGlossaryContent} from './global-glossary-content.mjs';
 import {validateGlossary} from './glossary.mjs';
+import {bindInlineSourceTables} from './source-table.mjs';
 
 const human=value=>String(value||'Reference').replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 const escape=value=>String(value).replaceAll('~','~0').replaceAll('/','~1');
@@ -26,6 +27,16 @@ export function adaptGlobalGlossary(corpus,{bookId='',registryLabels={}}={}) {
     const content=project(entry),fields=[];
     const add=(path,value,label='Rule')=>{if(value!==null&&value!==undefined&&value!=='')fields.push({id:`${entry.id}::${path}`,label,value,type:'text',source:{entityId:owner.canonicalId,path}});};
     if(!entry.canonicalReferences?.some(reference=>reference.relationType==='sourceRuleId'))add('/semanticContent',content.definition);
+    if(entry.recordType==='WEAPON_PROFILE'){
+      const data={...entry.facts?.canonicalData,...entry.facts};
+      for(const key of ['name','mode','range','attacks','skill','strength','ap','damage']){
+        const aliases={name:entry.label,mode:String(data.range).toLowerCase()==='melee'?'melee':'ranged',attacks:data.a,strength:data.s,damage:data.d};
+        const value=data[key]??aliases[key];
+        if(value===undefined||value===null)throw new TypeError(`Missing canonical Glossary weapon field: ${entry.id}/${key}`);
+        add('/'+key,value,key);
+      }
+      for(const [i,value]of (data.abilities||[]).entries())add(`/abilities/${i}`,value,'Weapon ability');
+    }
     for(const [i,line] of (content.mfm?.lines||[]).entries())add(`/blocks/${i}/text`,line,'Points');
     const links=(entry.canonicalReferences||[]).filter(reference=>byId.has(reference.id)).map(reference=>({targetId:reference.id,label:reference.relationType==='faqIds'?'FAQ':human(reference.relationType),...(reference.relationType==='sourceRuleId'?{relation:'sourceRuleId'}:{})}));
     for(const id of content.structured?.terrainLayoutReference?.memberIds||[])if(byId.has(id)&&!links.some(link=>link.targetId===id))links.push({targetId:id,label:'Force Disposition'});
@@ -71,6 +82,42 @@ export function adaptGlobalGlossary(corpus,{bookId='',registryLabels={}}={}) {
         contextLabel:[registryLabels[registryId]||human(registryId),parent?.label].filter(Boolean).join(' · '),
         aliases:[{label:descriptor.factId,presentationOnly:true,match:'EXACT'}]});
     }
+  }
+  const cardIndex=new Map(cards.map(card=>[card.id,card]));
+  for(const entry of entries){
+    const card=cardIndex.get(entry.id),data=entry.facts?.canonicalData||entry.facts;
+    if(!data?.inlineTableOccurrences?.length)continue;
+    const definition=card.fields.find(field=>field.source.path==='/semanticContent');
+    const tableIndexes=new Set(data.inlineTableOccurrences.flatMap(occurrence=>occurrence.tableIndexes||[]));
+    for(const index of tableIndexes){const table=data.tables?.[index];if(!Array.isArray(table?.rows))throw new TypeError(`Missing Glossary source table: ${entry.id}/${index}`);
+      for(const [row,values]of table.rows.entries())for(const [column,value]of values.entries()){
+        const path=`/tables/${index}/rows/${row}/${column}`,cell=table.cells?.find(cell=>cell.row===row&&cell.column===column);
+        card.fields.push({id:`${entry.id}::${path}`,label:'Table cell',value,type:'text',presentation:'table-cell',source:{entityId:entry.sourceOwner.canonicalId,path},
+          table:{id:`${entry.id}::/tables/${index}/rows`,row,column,...(cell?{rowSpan:cell.rowSpan,columnSpan:cell.columnSpan,header:cell.header}:{} )}});
+      }
+    }
+    const weaponForId=id=>{
+      const targets=new Set((entry.canonicalReferences||[])
+        .filter(reference=>reference.canonicalId===id&&byId.get(reference.id)?.recordType==='WEAPON_PROFILE')
+        .map(reference=>reference.id));
+      if(targets.size!==1)throw new TypeError(`Missing/ambiguous bound Glossary weapon: ${entry.id}/${id}`);
+      return targets.values().next().value;
+    };
+    // One global definition may select either of two identical canonical text
+    // fields. Keep one occurrence, without deleting a second source fact.
+    const byPath=new Map();
+    const occurrences=[...new Map(data.inlineTableOccurrences.map(occurrence=>{
+      const path='/'+occurrence.field.map(escape).join('/');
+      const original=occurrence.field.reduce((value,key)=>value?.[key],data);
+      if(typeof original!=='string')throw new TypeError(`Missing Glossary source field: ${entry.id}${path}`);
+      let field=definition?.value.includes(occurrence.text)?definition:byPath.get(path);
+      if(!field){field={id:`${entry.id}::${path}`,label:'Rule text',value:original,type:'text',presentationPath:'/text',
+        source:{entityId:entry.sourceOwner.canonicalId,path}};card.fields.push(field);}
+      byPath.set(path,field);
+      return [JSON.stringify([field.id,occurrence.text,occurrence.weaponIds,occurrence.tableIndexes]),occurrence];
+    })).values()];
+    bindInlineSourceTables(card,occurrences,cardIndex,{fieldForPath:path=>byPath.get(path),weaponForId});
+    for(const id of card.inlineWeaponIds||[])if(!card.children.includes(id))card.children.push(id);
   }
   const unitOwner=entry=>{
     const visited=new Set();
