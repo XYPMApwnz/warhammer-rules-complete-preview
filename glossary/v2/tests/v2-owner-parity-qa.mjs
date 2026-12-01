@@ -201,8 +201,16 @@ assert.throws(()=>assertV2ArmyBookParity(noMembership),assert.AssertionError,'Fo
 const sm=inputs.armyModels.find(model=>model.book.id==='space-marines');
 const smEntries=armyEntries.filter(record=>record.sourceOwner.bookId==='space-marines');
 assert.equal(smEntries.length,sm.entities.length,'One SM Glossary article per existing source owner');
-for(const [kind,count]of Object.entries({DATASHEET:85,MODEL_PROFILE:117,DETACHMENT:21,DETACHMENT_RULE:24,ENHANCEMENT:56,STRATAGEM:84,WEAPON_PROFILE:386}))
+for(const [kind,count]of Object.entries({DATASHEET:85,MODEL_PROFILE:117,DETACHMENT:21,DETACHMENT_RULE:24,ENHANCEMENT:56,STRATAGEM:84}))
   assert.equal(sm.entities.filter(entity=>entity.kind===kind).length,count,'Accepted SM '+kind+' inventory');
+const swordId='weapon-sm-a6208152793e4b34',swordOwner='enhancement-sm-90b7ccf121e34215';
+const smWeapons=sm.entities.filter(entity=>entity.kind==='WEAPON_PROFILE');
+assert.equal(smWeapons.filter(entity=>entity.id!==swordId).length,386,'Accepted SM WEAPON_PROFILE inventory');
+const sword=smWeapons.filter(entity=>entity.id===swordId);
+assert.equal(sword.length,1,'One additional source-bound enhancement weapon');
+assert.equal(sword[0].parentId,swordOwner);
+assert.deepEqual(['range','attacks','skill','strength','ap','damage'].map(field=>sword[0].data[field]),['Melee','6','2+','7','-3','3']);
+assert.equal(entry('space-marines',swordId).parent?.canonicalId,swordOwner,'Glossary keeps the original enhancement owner');
 for(const fact of sm.entities.filter(entity=>['DATASHEET_ABILITY','ARMY_RULE','DETACHMENT_RULE','ENHANCEMENT','STRATAGEM'].includes(entity.kind)))
   if(fact.data.text)assert.ok(display.project(entry('space-marines',fact.id)).definition.includes(fact.data.text),'Complete SM source text '+fact.id);
 for(const profile of sm.entities.filter(entity=>entity.kind==='MODEL_PROFILE')){
