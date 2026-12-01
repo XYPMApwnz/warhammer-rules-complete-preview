@@ -1,3 +1,4 @@
+import '../tests/reviewed-inline-weapon-contract-qa.mjs';
 /** Player requirements for display-only names, ownership and shared prose. */
 import assert from 'node:assert/strict';
 import {physicalUnitCaption,physicalModelCaption} from '../books/shared/army-book-app-v2/cosmetics.mjs';

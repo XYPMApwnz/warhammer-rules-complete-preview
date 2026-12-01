@@ -1,0 +1,447 @@
+{
+  "schema": "reviewed-inline-weapon-contract/v1",
+  "ruleId": "enhancement-sm-90b7ccf121e34215",
+  "weaponProfileId": "weapon-sm-a6208152793e4b34",
+  "reviewedBase": "43af890575b53767e91e8986be190c8b731c2272",
+  "reviewedFeature": "12cfa7caff1cbbe37dd4347c5915daa81ff669a1",
+  "sourceTest": "books/space-marines/v2/inline-weapon-qa.py",
+  "recipientTest": "books/space-marines/v2/inline-weapon-roster-qa.mjs",
+  "beforeContract": {
+    "schema": "rule-contract/v2",
+    "ruleId": "enhancement-sm-90b7ccf121e34215",
+    "ownerId": "detachment-sm-c8f2ae568f594e1b",
+    "sourceId": "space-marines-waha-11e-2026-10-20",
+    "kind": "ENHANCEMENT",
+    "executionMode": "DECLARATIVE_APPLICABILITY",
+    "contextLevel": "ROSTER",
+    "roles": [
+      {
+        "id": "owner",
+        "subject": "MODEL",
+        "purpose": "OWNER",
+        "allegiance": "FRIENDLY",
+        "selector": {
+          "predicate": "MODEL_KEYWORD",
+          "subject": "MODEL",
+          "arguments": {
+            "keyword": "ADEPTUS ASTARTES"
+          },
+          "contextLevel": "STATIC",
+          "evidence": {
+            "field": [
+              "eligibilityText"
+            ],
+            "quote": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+          }
+        },
+        "conditions": []
+      }
+    ],
+    "conditions": [],
+    "sourceFields": [
+      [
+        "text"
+      ]
+    ],
+    "clauses": [
+      {
+        "id": "enhancement-sm-90b7ccf121e34215#text:19-47",
+        "roles": [
+          {
+            "id": "owner",
+            "subject": "MODEL",
+            "purpose": "OWNER",
+            "allegiance": "FRIENDLY",
+            "selector": {
+              "predicate": "MODEL_KEYWORD",
+              "subject": "MODEL",
+              "arguments": {
+                "keyword": "ADEPTUS ASTARTES"
+              },
+              "contextLevel": "STATIC",
+              "evidence": {
+                "field": [
+                  "eligibilityText"
+                ],
+                "quote": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+              }
+            },
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "sourceFields": [
+          [
+            "text"
+          ]
+        ],
+        "evidence": {
+          "field": [
+            "text"
+          ],
+          "quote": "ADEPTUS ASTARTES model only."
+        },
+        "sourceText": "ADEPTUS ASTARTES model only.",
+        "rosterClassification": "DISPLAY_ONLY",
+        "rosterClassificationNote": {
+          "reason": "Accepted source text is retained. This exact source clause has no independently verified executable binding in this review yet. TEXT_ONLY does not assert that the clause is conditional or that automation is out of product scope.",
+          "reviewClassification": "TEXT_ONLY_SOURCE_BACKED"
+        },
+        "rosterEffects": [],
+        "recipients": [],
+        "recipientStatus": "NOT_RECORDED"
+      },
+      {
+        "id": "enhancement-sm-90b7ccf121e34215#text:48-168",
+        "roles": [
+          {
+            "id": "owner",
+            "subject": "MODEL",
+            "purpose": "OWNER",
+            "allegiance": "FRIENDLY",
+            "selector": {
+              "predicate": "MODEL_KEYWORD",
+              "subject": "MODEL",
+              "arguments": {
+                "keyword": "ADEPTUS ASTARTES"
+              },
+              "contextLevel": "STATIC",
+              "evidence": {
+                "field": [
+                  "eligibilityText"
+                ],
+                "quote": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+              }
+            },
+            "conditions": []
+          },
+          {
+            "id": "text-recipient",
+            "subject": "MODEL",
+            "allegiance": "FRIENDLY",
+            "binding": "SOURCE_MODEL",
+            "purpose": "EFFECT_RECIPIENT",
+            "selector": {
+              "predicate": "ALWAYS",
+              "subject": "MODEL",
+              "contextLevel": "STATIC",
+              "arguments": {},
+              "evidence": {
+                "field": [
+                  "text"
+                ],
+                "quote": "This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+              }
+            },
+            "evidence": {
+              "field": [
+                "text"
+              ],
+              "quote": "This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+            }
+          }
+        ],
+        "conditions": [],
+        "sourceFields": [
+          [
+            "text"
+          ]
+        ],
+        "evidence": {
+          "field": [
+            "text"
+          ],
+          "quote": "This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+        },
+        "sourceText": "This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
+        "rosterClassification": "DISPLAY_ONLY",
+        "rosterClassificationNote": {
+          "reason": "Accepted source text is retained. This exact source clause has no independently verified executable binding in this review yet. TEXT_ONLY does not assert that the clause is conditional or that automation is out of product scope.",
+          "reviewClassification": "TEXT_ONLY_SOURCE_BACKED"
+        },
+        "rosterEffects": [],
+        "recipients": [
+          {
+            "id": "enhancement-sm-90b7ccf121e34215#text:48-168::recipient/role/1",
+            "who": "MODEL",
+            "roleId": "text-recipient",
+            "side": "FRIENDLY",
+            "from": "SOURCE_MODEL",
+            "purpose": "EFFECT_RECIPIENT",
+            "selector": {
+              "predicate": "ALWAYS",
+              "subject": "MODEL",
+              "contextLevel": "STATIC",
+              "arguments": {},
+              "evidence": {
+                "field": [
+                  "text"
+                ],
+                "quote": "This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+              }
+            },
+            "evidence": {
+              "field": [
+                "text"
+              ],
+              "quote": "This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+            }
+          }
+        ],
+        "recipientStatus": "RECORDED"
+      }
+    ],
+    "detachmentId": "detachment-sm-c8f2ae568f594e1b",
+    "assignment": {
+      "ownerRoleId": "owner",
+      "selector": {
+        "predicate": "MODEL_KEYWORD",
+        "subject": "MODEL",
+        "arguments": {
+          "keyword": "ADEPTUS ASTARTES"
+        },
+        "contextLevel": "STATIC",
+        "evidence": {
+          "field": [
+            "eligibilityText"
+          ],
+          "quote": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+        }
+      },
+      "identity": "EXACT_PHYSICAL_INSTANCE_MODEL_PROFILE"
+    },
+    "currentness": {
+      "factualOwner": {
+        "sourceId": "space-marines-waha-11e-2026-10-20",
+        "document": "books/space-marines/v2/sources/raw/wahapedia-space-marines-main.html",
+        "sha256": "DD7420597CCC235859B9326F146964746EFFBC8A48752DA4D622BC99DEE1BED7",
+        "pointer": "/html/body/div/div[1]/div[3]/div[8]/div[3]/div[3]/div[1]/table/tbody[2]/tr/td",
+        "sourceEntityId": "sm-source-eedcce201fd4463d",
+        "authority": "ACCEPTED_SECONDARY"
+      },
+      "nativeMfm": "v1.6"
+    }
+  },
+  "afterContract": {
+    "schema": "rule-contract/v2",
+    "ruleId": "enhancement-sm-90b7ccf121e34215",
+    "ownerId": "detachment-sm-c8f2ae568f594e1b",
+    "sourceId": "space-marines-waha-11e-2026-10-20",
+    "kind": "ENHANCEMENT",
+    "executionMode": "DECLARATIVE_APPLICABILITY",
+    "contextLevel": "ROSTER",
+    "roles": [
+      {
+        "id": "owner",
+        "subject": "MODEL",
+        "purpose": "OWNER",
+        "allegiance": "FRIENDLY",
+        "selector": {
+          "predicate": "MODEL_KEYWORD",
+          "subject": "MODEL",
+          "arguments": {
+            "keyword": "ADEPTUS ASTARTES"
+          },
+          "contextLevel": "STATIC",
+          "evidence": {
+            "field": [
+              "eligibilityText"
+            ],
+            "quote": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+          }
+        },
+        "conditions": []
+      }
+    ],
+    "conditions": [],
+    "sourceFields": [
+      [
+        "text"
+      ]
+    ],
+    "clauses": [
+      {
+        "id": "inline-weapon-contribution",
+        "roles": [
+          {
+            "id": "owner",
+            "subject": "MODEL",
+            "purpose": "OWNER",
+            "allegiance": "FRIENDLY",
+            "selector": {
+              "predicate": "MODEL_KEYWORD",
+              "subject": "MODEL",
+              "arguments": {
+                "keyword": "ADEPTUS ASTARTES"
+              },
+              "contextLevel": "STATIC",
+              "evidence": {
+                "field": [
+                  "eligibilityText"
+                ],
+                "quote": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+              }
+            },
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "sourceFields": [
+          [
+            "text"
+          ]
+        ],
+        "evidence": {
+          "field": [
+            "text"
+          ],
+          "quote": "This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+        },
+        "sourceText": "This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
+        "rosterClassification": "ROSTER_EXECUTABLE",
+        "rosterClassificationNote": {
+          "reason": "Explicit source-reviewed typed lowering; independently exercised on constructed physical rosters."
+        },
+        "rosterEffects": [
+          {
+            "id": "enhancement-sm-90b7ccf121e34215::inline-weapon-contribution/branch-1/effect-1",
+            "operation": "CONTRIBUTE_WEAPON_PROFILE",
+            "weaponProfileId": "weapon-sm-a6208152793e4b34",
+            "weaponMode": "melee",
+            "conditions": [],
+            "evidence": {
+              "field": [
+                "text"
+              ],
+              "quote": "This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+            },
+            "sourceFields": [
+              [
+                "text"
+              ]
+            ],
+            "lifetime": "WHILE_ASSIGNED",
+            "provenance": {
+              "canonicalRuleId": "enhancement-sm-90b7ccf121e34215",
+              "canonicalOwnerId": "detachment-sm-c8f2ae568f594e1b",
+              "canonicalClauseId": "inline-weapon-contribution",
+              "sourceEvidence": {
+                "sourceId": "space-marines-waha-11e-2026-10-20",
+                "document": "books/space-marines/v2/sources/raw/wahapedia-space-marines-main.html",
+                "sha256": "DD7420597CCC235859B9326F146964746EFFBC8A48752DA4D622BC99DEE1BED7",
+                "pointer": "/html/body/div/div[1]/div[3]/div[8]/div[3]/div[3]/div[1]/table/tbody[2]/tr/td",
+                "sourceEntityId": "sm-source-eedcce201fd4463d",
+                "authority": "ACCEPTED_SECONDARY"
+              },
+              "sourceDependencies": [
+                {
+                  "entityId": "weapon-sm-a6208152793e4b34",
+                  "field": [
+                    "name"
+                  ],
+                  "quote": "Imperium’s Sword",
+                  "provenance": {
+                    "sourceId": "space-marines-waha-11e-2026-10-20",
+                    "document": "books/space-marines/v2/sources/raw/wahapedia-space-marines-main.html",
+                    "sha256": "DD7420597CCC235859B9326F146964746EFFBC8A48752DA4D622BC99DEE1BED7",
+                    "pointer": "/html/body/div/div[1]/div[3]/div[8]/div[3]/div[3]/div[1]/table/tbody[2]/tr/td/div[2]/table/tbody[3]/tr[2]",
+                    "sourceEntityId": "sm-source-a88dceba04ec4d1f",
+                    "authority": "ACCEPTED_SECONDARY"
+                  }
+                }
+              ]
+            },
+            "recipientId": "inline-weapon-contribution::recipient/effect/1"
+          }
+        ],
+        "recipients": [
+          {
+            "id": "inline-weapon-contribution::recipient/effect/1",
+            "who": "MODEL",
+            "from": "SOURCE_MODEL",
+            "side": "FRIENDLY",
+            "how": "ROSTER"
+          }
+        ],
+        "recipientStatus": "RECORDED"
+      },
+      {
+        "id": "enhancement-sm-90b7ccf121e34215#text:19-47",
+        "roles": [
+          {
+            "id": "owner",
+            "subject": "MODEL",
+            "purpose": "OWNER",
+            "allegiance": "FRIENDLY",
+            "selector": {
+              "predicate": "MODEL_KEYWORD",
+              "subject": "MODEL",
+              "arguments": {
+                "keyword": "ADEPTUS ASTARTES"
+              },
+              "contextLevel": "STATIC",
+              "evidence": {
+                "field": [
+                  "eligibilityText"
+                ],
+                "quote": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+              }
+            },
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "sourceFields": [
+          [
+            "text"
+          ]
+        ],
+        "evidence": {
+          "field": [
+            "text"
+          ],
+          "quote": "ADEPTUS ASTARTES model only."
+        },
+        "sourceText": "ADEPTUS ASTARTES model only.",
+        "rosterClassification": "DISPLAY_ONLY",
+        "rosterClassificationNote": {
+          "reason": "Accepted source text is retained. This exact source clause has no independently verified executable binding in this review yet. TEXT_ONLY does not assert that the clause is conditional or that automation is out of product scope.",
+          "reviewClassification": "TEXT_ONLY_SOURCE_BACKED"
+        },
+        "rosterEffects": [],
+        "recipients": [],
+        "recipientStatus": "NOT_RECORDED"
+      }
+    ],
+    "detachmentId": "detachment-sm-c8f2ae568f594e1b",
+    "assignment": {
+      "ownerRoleId": "owner",
+      "selector": {
+        "predicate": "MODEL_KEYWORD",
+        "subject": "MODEL",
+        "arguments": {
+          "keyword": "ADEPTUS ASTARTES"
+        },
+        "contextLevel": "STATIC",
+        "evidence": {
+          "field": [
+            "eligibilityText"
+          ],
+          "quote": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3"
+        }
+      },
+      "identity": "EXACT_PHYSICAL_INSTANCE_MODEL_PROFILE"
+    },
+    "currentness": {
+      "factualOwner": {
+        "sourceId": "space-marines-waha-11e-2026-10-20",
+        "document": "books/space-marines/v2/sources/raw/wahapedia-space-marines-main.html",
+        "sha256": "DD7420597CCC235859B9326F146964746EFFBC8A48752DA4D622BC99DEE1BED7",
+        "pointer": "/html/body/div/div[1]/div[3]/div[8]/div[3]/div[3]/div[1]/table/tbody[2]/tr/td",
+        "sourceEntityId": "sm-source-eedcce201fd4463d",
+        "authority": "ACCEPTED_SECONDARY"
+      },
+      "nativeMfm": "v1.6"
+    }
+  }
+}
