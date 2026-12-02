@@ -83,6 +83,50 @@ def _validate_target(corpus: dict, target: dict):
     return value
 
 
+def read_source_tables(text: str, bindings: list) -> tuple[list, list]:
+    """Recover explicitly bound PDF cells without interpreting weapon prose.
+
+    Spans are relative to the already authenticated complete instruction. The
+    cells must account for every non-whitespace character of their occurrence.
+    Retained geometry lets independent reference projections preserve the same
+    caption spans and headers without reinterpreting the instruction text.
+    """
+    tables, occurrences = [], []
+    occupied = set()
+    for binding in bindings:
+        fragment = _span(text, binding, 'official table')
+        start, end = binding['span']
+        if occupied.intersection(range(start, end)):
+            raise ValueError('Official source table occurrences overlap')
+        occupied.update(range(start, end))
+        rows, cells, previous, widths = [], [], start, []
+        for row_index, row in enumerate(binding['rows']):
+            values, width = [], 0
+            for cell in row:
+                a, b = cell['span']
+                span = cell.get('columnSpan', 1)
+                if (type(a) is not int or type(b) is not int or
+                        not start <= a < b <= end or a < previous or
+                        text[previous:a].strip() or type(span) is not int or span < 1 or
+                        type(cell.get('header', False)) is not bool):
+                    raise ValueError('Invalid bound official table cell')
+                values.append(text[a:b])
+                cells.append({'row': row_index, 'column': width, 'rowSpan': 1,
+                              'columnSpan': span, 'header': cell.get('header', False)})
+                width += span
+                previous = b
+            if not values:
+                raise ValueError('Empty bound official table row')
+            rows.append(values)
+            widths.append(width)
+        if not rows or len(set(widths)) != 1 or text[previous:end].strip():
+            raise ValueError('Incomplete bound official source table')
+        tables.append({'rows': rows, 'cells': cells})
+        occurrences.append({'field': ['instruction'], 'text': fragment,
+                            'tableIndexes': [len(tables) - 1]})
+    return tables, occurrences
+
+
 def read_official(root: Path) -> dict:
     """Read bound official edits, native rule fields and FAQ occurrences.
 
@@ -154,6 +198,9 @@ def read_official(root: Path) -> dict:
             "status": bound["status"], "targets": copy.deepcopy(bound["targets"]),
             "patches": replacements,
         }
+        if bound.get('sourceTables'):
+            tables, occurrences = read_source_tables(raw, bound['sourceTables'])
+            record.update(tables=tables, inlineTableOccurrences=occurrences)
         for key in ("unappliedOccurrences", "adjudications", "profileInventory"):
             if key in bound:
                 record[key] = copy.deepcopy(bound[key])

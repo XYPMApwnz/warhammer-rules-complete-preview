@@ -16,6 +16,7 @@ import {createEffectiveCoreCatalog} from '../../core-rules/content/effective-cor
 import {formRoster} from '../../shared/roster-v2/context.mjs';
 import {projectInstanceCards,projectPersonalBook,projectFormedUnitCards} from '../../shared/army-book-app-v2/personal.mjs';
 import {projectAbilityPresentation} from '../../shared/army-book-app-v2/ability-presentation.mjs';
+import {runInlineWeaponRosterQA} from './inline-weapon-roster-qa.mjs';
 
 const clone=structuredClone,read=name=>parseProducerJSON(fs.readFileSync(new URL(name,import.meta.url),'utf8'));
 const sha=value=>createHash('sha256').update(value).digest('hex').toUpperCase();
@@ -31,7 +32,12 @@ for(const pin of review.originalExecutableRecords)assert.equal(sha(JSON.stringif
 for(const pin of review.originalTypedBindings)assert.equal(sha(JSON.stringify(declarations.find(row=>row.ruleId===pin.ruleId&&row.clauseId===pin.clauseId))),pin.sha256,'Existing typed lowering changed');
 assert.equal(review.originalExecutableRecords.length,147);assert.equal(review.originalTypedBindings.length,40);
 const originalKeys=new Set(review.originalTypedBindings.map(row=>row.ruleId+'::'+row.clauseId));
-assert.deepEqual(declarations.filter(row=>!originalKeys.has(row.ruleId+'::'+row.clauseId)).map(row=>row.ruleId+'::'+row.clauseId).sort(),
+assert.equal(review.cases.length,18,'Original static modifier case cohort must remain complete');
+assert.equal(review.inlineWeaponCases.length,1,'Exactly one separately reviewed inline contribution case');
+const inlineKeys=new Set(review.inlineWeaponCases.map(row=>row.ruleId+'::'+row.clauseId));
+assert.deepEqual([...inlineKeys],['enhancement-sm-90b7ccf121e34215::inline-weapon-contribution']);
+assert.deepEqual(declarations.filter(row=>!originalKeys.has(row.ruleId+'::'+row.clauseId)&&inlineKeys.has(row.ruleId+'::'+row.clauseId)).map(row=>row.ruleId+'::'+row.clauseId),[...inlineKeys]);
+assert.deepEqual(declarations.filter(row=>!originalKeys.has(row.ruleId+'::'+row.clauseId)&&!inlineKeys.has(row.ruleId+'::'+row.clauseId)).map(row=>row.ruleId+'::'+row.clauseId).sort(),
   review.cases.map(row=>row.ruleId+'::'+row.clauseId).sort(),'A new typed lowering lacks independent expectation');
 validateClauseReview(ledger,facts);
 readSpaceMarinesRosterCorrections({facts});
@@ -50,12 +56,18 @@ import json,sys,hashlib
 from pathlib import Path
 from lxml import html
 data=json.load(sys.stdin);root=Path(data['root']);docs={};checks=0
+sys.path.insert(0,str(root/'books/shared/tools'))
+from source_node_fingerprints import fingerprint,load_qa_expectations
+contexts=[{'id':'static-gameplay/'+pin['canonicalId']+'/source','sourceDocument':pin['source']['document'],'selector':pin['source']['pointer'],'parserInput':'bytes','legacySerializerSha256':pin['selectedHtmlSha256']} for pin in data['pins']]
+node_expectations=load_qa_expectations(root/'books/space-marines/v2',contexts,group='static-gameplay')
 sha=lambda value:hashlib.sha256(value).hexdigest().upper()
 norm=lambda text:' '.join(text.split())
 for pin in data['pins']:
  source=pin['source'];raw=(root/source['document']).read_bytes();assert sha(raw)==source['sha256']
  tree=docs.setdefault(source['document'],html.fromstring(raw).getroottree());nodes=tree.xpath(source['pointer']);assert len(nodes)==1
- assert sha(html.tostring(nodes[0],encoding='unicode').encode())==pin['selectedHtmlSha256']
+ expected=node_expectations['static-gameplay/'+pin['canonicalId']+'/source']
+ assert expected['legacySerializerSha256']==pin['selectedHtmlSha256']
+ assert fingerprint(nodes[0])==expected['fingerprintSha256']
  assert norm(nodes[0].text_content())==norm(pin['selectedRawText'])
  assert sha(pin['selectedRawText'].encode())==pin['selectedRawTextSha256'];checks+=1
 print(json.dumps({'rawSourceOwners':checks}))
@@ -192,9 +204,13 @@ for(const [test,mutate]of [
  [review.cases.find(row=>row.clauseId==='angels-wrath-charge'),effect=>effect.unitScope='PHYSICAL']
 ]){const broken={book:clone(built.book),consumed:built.consumed};const clause=broken.book.entities.find(row=>row.id===test.ruleId).ruleContract.clauses.find(row=>row.id===test.clauseId);mutate(clause.rosterEffects[0]);
  assert.throws(()=>{const service=createSpaceMarinesRosterRuntime(broken);const state=fixture(test);service.load(state);assertExpected(service,state,test);});targetedMutations++;}
+// A contribution introduces a weapon occurrence and therefore has a separate
+// native lifecycle oracle; the original modifier runner and all18 cases above
+// retain their original preexisting-weapon assertions unchanged.
+const inlineWeaponCases=review.inlineWeaponCases.map(test=>runInlineWeaponRosterQA({built,test}));
 console.log(JSON.stringify({status:'PASS',originalCensus:review.originalCensus.classifications,updatedCensus:ledger.coverage.classifications,
  originalExecutableRowsPreserved:147,originalTypedBindingsPreserved:40,sourceReviewRows:review.originalTextClauseIds.length,...rawResult,
  newTypedLowerings:results.length,newPhysicalLowerings:review.physicalCases.length,newSourceExecutableRows:14,
  cases:results,negativeControls:negative,missingLoweringMutations:mutations,targetedMutations,formationChecks,stackedDetection:-6,
  physicalKaiusRuntimeAndGuide:'PASS',permanentDoctrineLifecycleChecks:permanentChecks,
- sourceScopesReviewed:2,chapterKeywordsUnresolved:26,constructedFixtures:true,realNewRecruitExportTested:false,browserAcceptance:'NOT_RUN'}));
+ sourceScopesReviewed:2,chapterKeywordsUnresolved:26,inlineWeaponCases,constructedFixtures:true,realNewRecruitExportTested:false,browserAcceptance:'NOT_RUN'}));

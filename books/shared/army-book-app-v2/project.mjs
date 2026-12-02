@@ -2,7 +2,7 @@
 import {normalizeProfilePresentation} from './profile-projection.mjs';
 const pointer = path => '/' + path.map(v => String(v).replace(/~/g, '~0').replace(/\//g, '~1')).join('/');
 const human = value => String(value).replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
-const omit = new Set(['order','sourceOrder','class','filterId','detachmentCode','url','sourceBadges','profileIds','weaponIds','sectionIds','wargearOptionIds','ruleReferenceIds','rawFactIds','componentIds','ruleId','enhancementIds','stratagemIds','visuals','flavor','sourceUpdateIds','tableSourceOccurrences']);
+const omit = new Set(['order','sourceOrder','class','filterId','detachmentCode','url','sourceBadges','profileIds','weaponIds','sectionIds','wargearOptionIds','ruleReferenceIds','rawFactIds','componentIds','ruleId','enhancementIds','stratagemIds','visuals','flavor','sourceUpdateIds','tableSourceOccurrences','inlineTableOccurrences']);
 const centralOmit = new Set(['id','recordType','factionId','armyBookId','aliases','references','provenance','sourceRefs','sourceBindings','sourceSchema','sourceRefCatalog','sourceLayoutCatalog','sourceContextCatalog','unitReferenceId','pricingGroupId','unitPointRecordId','sourceUnitPointRecordId','sourceUnitReferenceId','detachmentId','armyDetachmentId','armyEnhancementId','ownerId','armyOwnerId','mfmForceDispositionIds','missionForceDispositionIds','enhancementCostIds','qualifierIds','rawMfmTargetUnitReferenceIds']);
 const labels = {M:'Move',T:'Toughness',SV:'Save',W:'Wounds',LD:'Leadership',OC:'Objective Control',INSV:'Invulnerable Save',cp:'CP',ap:'AP',skill:'Hit',attacks:'Attacks',strength:'Strength',range:'Range',damage:'Damage',scope:'Scope',text:'Rule',value:'Points',minModels:'Minimum models',maxModels:'Maximum models',minCopies:'Minimum copies',maxCopies:'Maximum copies',sourceLabel:'Applies to',detachmentPoints:'Detachment Points',targetUnitReferenceIds:'Eligible unit',sourceId:'Character',targetId:'Bodyguard',qualification:'Qualification',role:'Relation'};
 
@@ -49,7 +49,7 @@ export function projectArmyBook(model, ownedRecords, metadata) {
   };
   const walk = (cardId,entityId,value,path,contextId,central=false) => {
     if (path.length===1 && (central ? centralOmit : omit).has(path[0])) return;
-    if (!central && (path[0]==='tables' && path.at(-1)==='sourceId' || path[0]==='clauses' && path.at(-1)==='sourceLeafId')) return;
+    if (!central && (path[0]==='tables' && (path.at(-1)==='sourceId'||path[2]==='cells') || path[0]==='clauses' && path.at(-1)==='sourceLeafId')) return;
     if (Array.isArray(value)) {
       if (!value.length) { if (['abilities','targetUnitReferenceIds'].includes(path.at(-1))) add(cardId,entityId,path,value,contextId,central?'CENTRALIZED_MFM':'CANONICAL_V2'); }
       else value.forEach((v,i)=>walk(cardId,entityId,v,[...path,i],contextId,central));

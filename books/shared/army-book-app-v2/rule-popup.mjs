@@ -1,4 +1,5 @@
 /** Focused views of existing canonical fields. No rule/effect ownership is inferred. */
+import {inlineTableField,renderReferenceWeapon} from './source-table.mjs';
 export const rulePopupKinds = new Set(['ABILITY','WARGEAR_ABILITY','DATASHEET_SECTION','SUPPLEMENTAL_DATASHEET_RULE','WARGEAR_OPTION','EQUIPMENT_RULE']);
 const pathOf=field=>field.presentationPath??field.source?.path;
 const prefix=text=>{const colon=text.indexOf(':');return colon>0&&colon<160?text.slice(0,colon):null;};
@@ -25,7 +26,7 @@ export function ruleFieldPath(card,field) {
   return null;
 }
 
-export function createRulePopupPresenter({document,cards,payload,el,factValue,anchor,linkTerms}) {
+export function createRulePopupPresenter({document,cards,payload,el,factValue,anchor,linkTerms,renderWeapon}) {
   function renderFields(card,fields,{fieldPath,wargear=false,originUnitId=null,reference=false,wholeSection=false}={}) {
     const field=fields[0];
     const focusedPath=fieldPath||ruleFieldPath(card,field);
@@ -45,10 +46,13 @@ export function createRulePopupPresenter({document,cards,payload,el,factValue,an
     const body=el('section','reference-definition');body.dataset.cardId=card.id;
     // Keep the exact canonical fact/value; only split its repeated caption.
     for(const source of fields){
-      const paragraph=factValue('p',source);paragraph.classList.add('reference-fact');
-      if(!wholeSection&&splitCaption)paragraph.textContent=source.value.slice(source.value.indexOf(':')+1).trimStart();
+      const shown=inlineTableField(card,source,cards);
+      const paragraph=factValue('p',shown);paragraph.classList.add('reference-fact');
+      if(!wholeSection&&splitCaption){const text=shown.displayValue??shown.value;paragraph.textContent=text.slice(text.indexOf(':')+1).trimStart();}
       body.append(paragraph);
     }
+    const weapons=[...new Set((card.inlineTables||[]).filter(binding=>fields.some(field=>field.id===binding.fieldId)).flatMap(binding=>binding.weaponIds))];
+    for(const id of weapons)body.append(renderWeapon?renderWeapon(cards.get(id),{popup:true}):renderReferenceWeapon({el,card:cards.get(id),factValue}));
     for(const note of card.fields.filter(candidate=>/^\/qualifications\/\d+\/value\/sourceText$/.test(candidate.source?.path||''))) {
       const index=Number(note.source.path.split('/')[2]);
       const qualifier=card.fields.find(candidate=>candidate.source?.path===`/qualifications/${index}/field/0`);

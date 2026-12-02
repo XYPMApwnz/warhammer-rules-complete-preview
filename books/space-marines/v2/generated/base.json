@@ -6461,7 +6461,30 @@
         "itemKind": "ENHANCEMENT",
         "scope": "MODEL",
         "eligibilityText": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
-        "execution": "UNVERIFIED"
+        "execution": "UNVERIFIED",
+        "inlineTableOccurrences": [
+          {
+            "field": [
+              "text"
+            ],
+            "text": "MELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
+            "weaponIds": [
+              "weapon-sm-a6208152793e4b34"
+            ]
+          },
+          {
+            "field": [
+              "eligibilityText"
+            ],
+            "text": "MELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
+            "weaponIds": [
+              "weapon-sm-a6208152793e4b34"
+            ]
+          }
+        ],
+        "weaponIds": [
+          "weapon-sm-a6208152793e4b34"
+        ]
       },
       "parentId": "detachment-sm-c8f2ae568f594e1b",
       "sourceRefs": [{"documentId":"documents-3b10e7bb0d4f7d3f","referenceId":"refs-19906b789eb541fc","documentRole":"DOCUMENT","locators":[{"kind":"HTML_POINTER","value":"/html/body/div/div[1]/div[3]/div[8]/div[3]/div[3]/div[1]/table/tbody[2]/tr/td"}]}],
@@ -34464,6 +34487,27 @@
       "parentId": "unit-sm-bc409233f3fe4dc1",
       "sourceRefs": [{"documentId":"documents-5589f6ced0efb82a","referenceId":"refs-8acbeec0e9a0b248","documentRole":"DOCUMENT","locators":[{"kind":"HTML_POINTER","value":"/html/body/div/div[1]/div[3]/div[30]/div[2]/div[2]/div[1]/table/tbody[3]/tr[2]"}]}],
       "sourceBindings": {"provenance":{"layout":"layouts-49d5f0e12e9933b5","refs":[0,0,0,0],"contexts":["contexts-0bb8ca0cf1320f74","contexts-fd620dbf1fbee597"]},"$schema":"source-refs/v1","$order":["id","kind","sourceEntityId","bookId","data","provenance","parentId"]}
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34",
+      "kind": "WEAPON_PROFILE",
+      "sourceEntityId": "sm-source-a88dceba04ec4d1f",
+      "bookId": "space-marines",
+      "data": {
+        "name": "Imperium’s Sword",
+        "range": "Melee",
+        "attacks": "6",
+        "skill": "2+",
+        "strength": "7",
+        "ap": "-3",
+        "damage": "3",
+        "abilities": [],
+        "sourceWeaponCellText": "Imperium’s Sword",
+        "ownership": "ENHANCEMENT_PROFILE_ONLY"
+      },
+      "parentId": "enhancement-sm-90b7ccf121e34215",
+      "sourceRefs": [{"documentId":"documents-3b10e7bb0d4f7d3f","referenceId":"refs-bcba590039112202","documentRole":"DOCUMENT","locators":[{"kind":"HTML_POINTER","value":"/html/body/div/div[1]/div[3]/div[8]/div[3]/div[3]/div[1]/table/tbody[2]/tr/td/div[2]/table/tbody[3]/tr[2]"}]}],
+      "sourceBindings": "bindings-f4ff5b41c2dfb973"
     },
     {
       "id": "weapon-sm-a6d83e8b10434022",

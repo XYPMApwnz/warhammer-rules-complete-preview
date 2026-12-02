@@ -26,13 +26,18 @@ const notes=(card,fields)=>card.fields.filter(note=>{
   return !qualifier||fields.some(field=>field.source.path.split('/')[1]===qualifier.value);
 });
 const sha=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+const equipmentProfiles=new Map([
+  ['drone-gun-drone',{name:'Twin pulse carbine',abilities:['assault','twin-linked'],values:['20"','2','5+','5','0','1']}],
+  ['drone-missile-drone',{name:'Missile pod',abilities:[],values:['30"','2','5+','7','-1','2']}]
+]);
 const rows=[];let checks=0;
 function same(actual,expected,message){assert.deepEqual(actual,expected,message);checks++;}
 for(const book of armyBooks){
   const payload=parseProducerJSON(fs.readFileSync(path.join(root,'books',book.id,'v2/generated/app-presentation.json'),'utf8'));
   const before=sha(payload),cards=new Map(payload.cards.map(card=>[card.id,card])),actions=[],linked=[];
   const presenter=createRulePopupPresenter({document:{},cards,payload,el,
-    factValue:(tag,field)=>{const node=el(tag,'',String(field.value));Object.assign(node.dataset,{factId:field.id,factValue:JSON.stringify(field.value),entityId:field.source.entityId,contextId:field.contextId});return node;},
+    factValue:(tag,field)=>{const equipmentText=equipmentProfiles.has(field.source.entityId)&&field.source.path==='/text';
+      const node=el(tag,'',String(equipmentText?(field.displayValue??field.value):field.value));Object.assign(node.dataset,{factId:field.id,factValue:JSON.stringify(field.value),entityId:field.source.entityId,contextId:field.contextId});return node;},
     anchor:(label,targetId,detail,options)=>{const node=el('a','',label);node.dataset.targetId=targetId;actions.push({label,targetId,detail,options});return node;},linkTerms:node=>linked.push(node)});
   assert.equal(typeof presenter.renderSection,'function','A known canonical section must remain available when focus is ambiguous');checks++;
   const summary={bookId:book.id,ruleCards:0,bodyFields:0,focused:0,ambiguousLocators:0,sections:0,unknownNameSections:0,unknownPathSections:0,sourceUnchanged:false};
@@ -40,11 +45,38 @@ for(const book of armyBooks){
     assert(article,`${book.id}/${card.id}: complete canonical content is available`);checks++;
     same(article.dataset.cardId,card.id,'Selected canonical rule/section identity');
     same(classes(article,'reference-title').length,1,'One named rule/section heading');
-    const expected=[...fields,...notes(card,fields)],facts=walk(article).filter(node=>node.dataset.factId);
-    same(facts.map(node=>node.dataset.factId),expected.map(field=>field.id),'Exact complete body/note inventory, without classification metadata');
-    for(const[field,index]of expected.map((field,index)=>[field,index])){
+    const weaponFacts=[],equipment=book.id==='tau-empire'&&equipmentProfiles.get(card.id);
+    if(equipment){
+      const weapon=cards.get(card.id+':weapon:1');
+      same(weapon?.parentId,card.id,'Exact equipment weapon owner');
+      const find=key=>weapon.fields.find(field=>field.source.path==='/'+key);
+      const columns=['range','attacks','skill','strength','ap','damage'];
+      const abilities=equipment.abilities.map((value,index)=>{
+        const field=find('abilities/'+index);same(field?.value,value,'Exact published weapon ability');
+        return field;
+      });
+      const name=find('name');same(name?.value,equipment.name,'Exact published weapon name');
+      weaponFacts.push(name,...abilities,...columns.map(find));
+      const tables=walk(article).filter(node=>node.tagName==='TABLE');
+      same(tables.length,1,'One structured equipment weapon table');
+      same(walk(tables[0]).filter(node=>node.tagName==='TH').map(node=>node.textContent),
+        ['Range','A','BS','S','AP','D'],'Exact source weapon column order');
+      same(walk(tables[0]).filter(node=>node.tagName==='TD').map(node=>node.textContent),
+        equipment.values,'Exact source weapon cells');
+    }
+    const expected=[...fields,...weaponFacts,...notes(card,fields)],facts=walk(article).filter(node=>node.dataset.factId);
+    same(facts.map(node=>node.dataset.factId),expected.map(field=>field.id),'Exact body, bound weapon and note inventory, without classification metadata');
+    for(const [index,field] of expected.entries()){
       const node=facts[index];same(node.dataset.factValue,JSON.stringify(field.value),'Canonical source value retained');same(node.dataset.entityId,field.source.entityId,'Canonical fact owner retained');same(node.dataset.contextId,field.contextId,'Canonical contextual identity retained');
-      if(section)same(node.textContent,String(field.value),'Whole section preserves complete source prose');
+      if(section){
+        const text=String(field.value);
+        if(equipment&&fields.includes(field)){
+          const parts=text.split(' RANGED WEAPONS ');
+          same(parts.length,2,'One captured equipment table in the original source');
+          same(node.textContent,parts[0],'All original prose outside the table remains visible');
+          assert(!article.textContent.includes('RANGED WEAPONS RANGE A'),'Flattened table must not be visible');checks++;
+        }else same(node.textContent,text,'Whole section preserves complete source prose');
+      }
     }
     same(classes(article,'reference-definition').length,1,'One complete rule definition');
     assert(linked.includes(classes(article,'reference-definition')[0]),'Term linker receives the complete definition');checks++;

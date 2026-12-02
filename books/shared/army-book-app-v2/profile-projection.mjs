@@ -3,6 +3,7 @@
  * selectors, grant keywords or compute effective gameplay state.
  */
 import {keywordScopesForUnit,profileKeywordScopeIds,keywordScopeGroups,requiredKeywordField} from '../roster-v2/keywords.mjs';
+import {bindInlineSourceTables} from './source-table.mjs';
 export function normalizeProfilePresentation(model,payload) {
   const entities=new Map(model.entities.map(entity=>[entity.id,entity]));
   const cards=new Map(payload.cards.map(card=>[card.id,card]));
@@ -42,5 +43,7 @@ export function normalizeProfilePresentation(model,payload) {
       });
     }
   }
+  for(const entity of model.entities)if(entity.data.inlineTableOccurrences?.length)
+    bindInlineSourceTables(cards.get(entity.id),entity.data.inlineTableOccurrences,cards);
   return payload;
 }

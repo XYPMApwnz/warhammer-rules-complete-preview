@@ -6362,7 +6362,30 @@
         "itemKind": "ENHANCEMENT",
         "scope": "MODEL",
         "eligibilityText": "- Imperium's Sword\nADEPTUS ASTARTES model only. This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
-        "execution": "UNVERIFIED"
+        "execution": "UNVERIFIED",
+        "inlineTableOccurrences": [
+          {
+            "field": [
+              "text"
+            ],
+            "text": "MELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
+            "weaponIds": [
+              "weapon-sm-a6208152793e4b34"
+            ]
+          },
+          {
+            "field": [
+              "eligibilityText"
+            ],
+            "text": "MELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3",
+            "weaponIds": [
+              "weapon-sm-a6208152793e4b34"
+            ]
+          }
+        ],
+        "weaponIds": [
+          "weapon-sm-a6208152793e4b34"
+        ]
       },
       "parentId": "detachment-sm-c8f2ae568f594e1b",
       "sourceKind": "ENHANCEMENT",
@@ -35931,6 +35954,29 @@
       "sourceBindings": "bindings-b1af5e0ea472adfe"
     },
     {
+      "id": "weapon-sm-a6208152793e4b34",
+      "kind": "WEAPON_PROFILE",
+      "sourceEntityId": "sm-source-a88dceba04ec4d1f",
+      "bookId": "space-marines",
+      "data": {
+        "name": "Imperium’s Sword",
+        "range": "Melee",
+        "attacks": "6",
+        "skill": "2+",
+        "strength": "7",
+        "ap": "-3",
+        "damage": "3",
+        "abilities": [],
+        "sourceWeaponCellText": "Imperium’s Sword",
+        "ownership": "ENHANCEMENT_PROFILE_ONLY",
+        "mode": "melee"
+      },
+      "parentId": "enhancement-sm-90b7ccf121e34215",
+      "sourceKind": "WEAPON_PROFILE",
+      "sourceRefs": [{"documentId":"documents-3b10e7bb0d4f7d3f","referenceId":"refs-bcba590039112202","documentRole":"DOCUMENT","locators":[{"kind":"HTML_POINTER","value":"/html/body/div/div[1]/div[3]/div[8]/div[3]/div[3]/div[1]/table/tbody[2]/tr/td/div[2]/table/tbody[3]/tr[2]"}]}],
+      "sourceBindings": "bindings-ef1fb90a38eabe46"
+    },
+    {
       "id": "weapon-sm-a6d83e8b10434022",
       "kind": "WEAPON_PROFILE",
       "sourceEntityId": "sm-source-5721c77ab99e4258",
@@ -49256,6 +49302,11 @@
       "id": "weapon-sm-a50d187b500c4699",
       "bookId": "space-marines",
       "sourceEntityId": "sm-source-a4ce118cac224a77"
+    },
+    {
+      "id": "weapon-sm-a6208152793e4b34",
+      "bookId": "space-marines",
+      "sourceEntityId": "sm-source-a88dceba04ec4d1f"
     },
     {
       "id": "weapon-sm-a6d83e8b10434022",

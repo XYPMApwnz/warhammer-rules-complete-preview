@@ -13,7 +13,7 @@ import {buildNativeDatasheets} from './datasheet-build.mjs';
 const read=name=>parseProducerJSON(fs.readFileSync(new URL(name,import.meta.url),'utf8'));
 const clone=structuredClone;
 const sorted=items=>[...items].sort((a,b)=>a.id.localeCompare(b.id));
-const ruleKinds=new Set(['ARMY_RULE','DETACHMENT','DETACHMENT_RULE','ENHANCEMENT','STRATAGEM']);
+const ruleKinds=new Set(['ARMY_RULE','DETACHMENT','DETACHMENT_RULE','ENHANCEMENT','STRATAGEM','WEAPON_PROFILE']);
 
 // Only lossless layout segmentation: all original text remains on the owner.
 // Captions are explicit source labels, never inferred gameplay conditions.
@@ -48,6 +48,11 @@ function ruleView(owner,template){
     assert.ok(ruleKinds.has(entity.kind),`Unsupported source rule kind: ${entity.kind}`);
     assert.equal(entity.bookId,owner.bookId,'Foreign factual owner');
     entity.sourceKind=entity.kind;
+    if(entity.kind==='WEAPON_PROFILE'){
+      assert.equal(entities.get(entity.parentId)?.kind,'ENHANCEMENT','Inline weapon must retain its source Enhancement owner');
+      assert.ok(entity.data.range==='Melee'||/^\d+"$/.test(entity.data.range),'Unclassified inline weapon range');
+      entity.data.mode=entity.data.range==='Melee'?'melee':'ranged';
+    }
     if(entity.kind==='STRATAGEM')Object.assign(entity.data,stratagemLayout(entity));
     if(entity.parentId)assert.ok(entities.has(entity.parentId),'Unresolved source parent');
   }
@@ -74,6 +79,7 @@ function ruleView(owner,template){
       // nested source record is also reachable through the existing rule link.
       card.links.push({targetId:id,label:entities.get(id).data.title});
     }
+    if(entity.kind==='ENHANCEMENT')for(const id of entity.data.weaponIds||[])requireEntity(id,'WEAPON_PROFILE',entity.id);
     if(entity.kind==='ENHANCEMENT'&&entity.data.itemKind==='UNIT_UPGRADE'){
       const field=card.fields.find(field=>field.source.path==='/itemKind');
       assert.ok(field,'Missing source Upgrade kind');
@@ -126,7 +132,13 @@ export function buildNativeBook({facts=read('./generated/effective.json'),base=r
     stage3aIds:[...datasheetIds].sort(),stage3bIds:remaining.map(entity=>entity.id).sort(),deathwatchIds:cross.entities.map(entity=>entity.id).sort(),
     missingIds:expectedIds.filter(id=>!actualIds.includes(id)),overlapIds:actualIds.filter((id,i)=>i>0&&id===actualIds[i-1]),records};
   assert.deepEqual(actualIds,expectedIds,'Source ledger presentation coverage mismatch');
-  assert.equal(facts.entities.length,1714);assert.equal(cross.entities.length,8);assert.equal(remaining.length,190);
+  assert.equal(facts.entities.length,1715);assert.equal(cross.entities.length,8);assert.equal(remaining.length,191);
+  // The original 190 rule records remain a distinct unchanged cohort.
+  const inlineWeapons=remaining.filter(entity=>entity.kind==='WEAPON_PROFILE');
+  assert.equal(remaining.filter(entity=>entity.kind!=='WEAPON_PROFILE').length,190);
+  assert.equal(inlineWeapons.length,1);
+  assert.equal(inlineWeapons[0].id,'weapon-sm-a6208152793e4b34');
+  assert.equal(inlineWeapons[0].parentId,'enhancement-sm-90b7ccf121e34215');
   assert.deepEqual([facts,base,cross].map(value=>JSON.stringify(value)),before,'Native build mutated source owner');
   return {model,payload,deathwatch,coverage};
 }

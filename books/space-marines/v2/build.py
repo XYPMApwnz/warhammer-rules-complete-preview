@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT/'books/shared/tools'))
 from source_refs_output import serialized_source_outputs
+from source_node_fingerprints import fingerprint as node_fingerprint, load_native_expectations
 BOOK = 'space-marines'
 RAW = 'books/space-marines/v2/sources/raw/'
 HUB = RAW+'wahapedia-space-marines-main.html'
@@ -83,6 +84,43 @@ def section_nodes(header):
     return result
 
 
+def inline_weapon_tables(node):
+    """Read native inline weapon rows, retaining their exact table occurrence.
+
+    Long/short source labels describe one responsive row, never two profiles.
+    Reject an unrecognised shape instead of guessing a weapon from prose.
+    """
+    result=[]
+    for table in node.xpath('.//table['+css('wTable')+']'):
+        rows=table.xpath('./tbody/tr|./tr')
+        weapons=[]
+        headers=[flat(cell) for cell in rows[0].xpath('./td|./th')] if rows else []
+        if len(headers)!=7 or headers[1:3]!=['RANGE','A'] or headers[3] not in ('BS','WS') or headers[4:]!=['S','AP','D']:
+            raise ValueError('Unclassified inline weapon table headers')
+        for row in rows[1:]:
+            cells=row.xpath('./td|./th')
+            names=row.xpath('.//*['+css('dsWeaponName')+']')
+            if has(row,'wTable2_long'):
+                following=row.getnext()
+                following_names=following.xpath('.//*['+css('dsWeaponName')+']') if following is not None else []
+                if len(cells)!=1 or len(names)!=1 or following is None or not has(following,'dsWeaponRow') or len(following_names)!=1 or flat(names[0])!=flat(following_names[0]):
+                    raise ValueError('Unresolved inline responsive weapon label')
+                continue
+            if not has(row,'dsWeaponRow') or len(cells)!=7 or len(names)!=1:
+                raise ValueError('Incomplete inline weapon source')
+            data={'name':flat(names[0]),
+                  **dict(zip(['range','attacks','skill','strength','ap','damage'],map(flat,cells[1:]))),
+                  'abilities':[flat(n) for n in cells[0].xpath('.//*['+css('kwbw')+']')],
+                  'sourceWeaponCellText':source_text(cells[0]),'ownership':'ENHANCEMENT_PROFILE_ONLY'}
+            if (headers[3]=='WS')!=(data['range']=='Melee'):
+                raise ValueError('Inline weapon range/header mismatch')
+            weapons.append((row,data))
+        if not weapons:
+            raise ValueError('Empty inline weapon table')
+        result.append((table,weapons))
+    return result
+
+
 def section_text(header):
     return '\n'.join([flat(header)]+[source_text(n) for n in section_nodes(header) if source_text(n)])
 
@@ -103,7 +141,7 @@ def discover():
         key=address(document,node,kind)
         rows.append({'key':key,'kind':kind,'ownerKey':parent,'bookId':book,'data':data,
                      'document':document,'pointer':node.getroottree().getpath(node),
-                     'rawNodeSha256':sha(html.tostring(node,encoding='utf-8'))})
+                     'nodeFingerprintSha256':node_fingerprint(node)})
         return key
     sheets=load_tree(SHEETS)
     all_frames=sheets.xpath('//div['+css('dsOuterFrame')+']')
@@ -298,8 +336,14 @@ def discover():
             upgrade=bool(heading.xpath('.//*['+css('EnhancementUnitUpgrade')+']')) or 'UPGRADE' in title
             if upgrade:
                 title=norm(title.replace('UPGRADE',''))
-            add(HUB,body,'ENHANCEMENT',det,{'title':title,'text':source_text(body),'itemKind':'UNIT_UPGRADE' if upgrade else 'ENHANCEMENT',
-                 'scope':'UNIT' if upgrade else 'MODEL','eligibilityText':source_text(body),'execution':'UNVERIFIED'},book)
+            data={'title':title,'text':source_text(body),'itemKind':'UNIT_UPGRADE' if upgrade else 'ENHANCEMENT',
+                 'scope':'UNIT' if upgrade else 'MODEL','eligibilityText':source_text(body),'execution':'UNVERIFIED'}
+            owner=add(HUB,body,'ENHANCEMENT',det,data,book)
+            for table,weapons in inline_weapon_tables(body):
+                keys=[add(HUB,row,'WEAPON_PROFILE',owner,weapon,book) for row,weapon in weapons]
+                data.setdefault('inlineTableOccurrences',[]).extend(
+                    {'field':[field],'text':source_text(table),'weaponKeys':keys}
+                    for field in ('text','eligibilityText'))
         for strat in container.xpath('.//div['+css('str11Wrap')+']'):
             names=strat.xpath('.//div['+css('str11Name')+']')
             add(HUB,strat,'STRATAGEM',det,{'title':flat(names[0]),'text':source_text(strat),'execution':'UNVERIFIED'},book)
@@ -329,6 +373,7 @@ def collect(*,source_bindings=None,identity_bindings=None):
     verify_sources()
     rows,accounting=discover()
     bindings=(read(HERE/'source-bindings.json') if source_bindings is None else source_bindings)['recordAddresses']
+    node_expectations=load_native_expectations(HERE,bindings)
     identities=(read(HERE/'identity-bindings.json') if identity_bindings is None else identity_bindings)['bindings']
     bykey={x['key']:x for x in bindings}
     bysource={x['sourceEntityId']:x for x in identities}
@@ -345,7 +390,7 @@ def collect(*,source_bindings=None,identity_bindings=None):
         parent=sourcebykey.get(row['ownerKey'])
         if binding['kind']!=row['kind'] or identity['kind']!=row['kind'] or identity['ownerSourceId']!=parent or identity['bookId']!=row['bookId']:
             raise ValueError('Source kind/owner mismatch: '+row['key'])
-        if binding['rawNodeSha256']!=row['rawNodeSha256'] or binding['dataFingerprint']!=fingerprint(row['data']):
+        if node_expectations[binding['sourceEntityId']]['fingerprintSha256']!=row['nodeFingerprintSha256'] or binding['dataFingerprint']!=fingerprint(row['data']):
             raise ValueError('Reviewed source block changed: '+row['key'])
         data=copy.deepcopy(row['data'])
         if 'modelProfileKey' in data:
@@ -353,6 +398,8 @@ def collect(*,source_bindings=None,identity_bindings=None):
             data['modelProfileId']=canonicalbykey[key] if key else None
         if 'sourceProfileKeys' in data:
             data['sourceProfileIds']=[canonicalbykey[k] for k in data.pop('sourceProfileKeys')]
+        for occurrence in data.get('inlineTableOccurrences',[]):
+            occurrence['weaponIds']=[canonicalbykey[k] for k in occurrence.pop('weaponKeys')]
         for declaration in data.get('modelKeywordDeclarations',[]):
             key=declaration.pop('sourceProfileKey')
             declaration['sourceProfileId']=canonicalbykey[key] if key else None
@@ -372,6 +419,8 @@ def collect(*,source_bindings=None,identity_bindings=None):
                 entity['data'][name]=[r['id'] for r in children if r['kind']==kind]
         elif entity['kind']=='DETACHMENT_RULE':
             entity['data']['nestedRuleIds']=[r['id'] for r in children if r['kind']=='DETACHMENT_RULE']
+        elif entity['kind']=='ENHANCEMENT' and any(r['kind']=='WEAPON_PROFILE' for r in children):
+            entity['data']['weaponIds']=[r['id'] for r in children if r['kind']=='WEAPON_PROFILE']
     return entities,accounting
 
 

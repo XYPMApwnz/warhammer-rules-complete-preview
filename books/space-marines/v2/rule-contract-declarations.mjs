@@ -76,6 +76,10 @@ add('detachment-rule-sm-b0de270f61aa47ac','shadow-tactics-detection','detachment
   {targetAnyKeywords:['PHOBOS','SCOUT SQUAD']});
 
 // Enhancement effects below require the separately reviewed assignment selector.
+add('enhancement-sm-90b7ccf121e34215','inline-weapon-contribution','detachment-sm-c8f2ae568f594e1b',
+  'This model has the following weapon:\nMELEE WEAPONS\nRANGE\nA\nWS\nS\nAP\nD\nImperium’s Sword\nImperium’s Sword\nMelee\n6\n2+\n7\n-3\n3','SOURCE_MODEL','MODEL',
+  [{operation:'CONTRIBUTE_WEAPON_PROFILE',weaponProfileId:'weapon-sm-a6208152793e4b34',weaponMode:'melee'}],
+  {sourceDependencies:[{entityId:'weapon-sm-a6208152793e4b34',field:['name'],quote:'Imperium’s Sword'}]});
 add('enhancement-sm-2e657d2b65ed41fd','war-tempered-melee','detachment-sm-a8cfc50e15b94756',
   'This model’s melee attacks have:\n- +1 S.\n- +1 D.','SOURCE_MODEL','MODEL',
   [stat('strength',1,'ADD',{weaponMode:'melee'}),stat('damage',1,'ADD',{weaponMode:'melee'})]);

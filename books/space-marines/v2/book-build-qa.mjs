@@ -7,15 +7,23 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {parseProducerJSON} from '../../shared/source-refs-v2/producer-io.mjs';
 import {buildNativeBook,writeNativeBook} from './book-build.mjs';
 import {createBookPresenter} from '../../shared/army-book-app-v2/book-v1.mjs';
+import {renderReferenceWeapon} from '../../shared/army-book-app-v2/source-table.mjs';
 
-const read=name=>JSON.parse(fs.readFileSync(new URL(name,import.meta.url),'utf8'));
+const read=name=>parseProducerJSON(fs.readFileSync(new URL(name,import.meta.url),'utf8'));
 const facts=read('./generated/effective.json'),base=read('./generated/base.json'),cross=read('./generated/cross-owner-references.json');
 const enrolled=read('./identity-bindings.json').bindings;
 const native3a=read('./generated/native-datasheets.json'),presentation3a=read('./generated/datasheet-presentation.json');
 const oldIds=new Set(native3a.entities.map(e=>e.id));
 const additions=facts.entities.filter(e=>!oldIds.has(e.id));
+const ruleAdditions=additions.filter(e=>e.kind!=='WEAPON_PROFILE');
+const inlineWeapons=additions.filter(e=>e.kind==='WEAPON_PROFILE');
+const INLINE_WEAPON='weapon-sm-a6208152793e4b34',INLINE_OWNER='enhancement-sm-90b7ccf121e34215';
+assert.equal(ruleAdditions.length,190);
+assert.deepEqual(inlineWeapons.map(e=>e.id),[INLINE_WEAPON]);
+assert.equal(inlineWeapons[0].parentId,INLINE_OWNER);
 const all=[...facts.entities,...cross.entities];
 const sourceById=new Map(all.map(e=>[e.id,e]));
 const sort=values=>[...values].sort();
@@ -33,10 +41,10 @@ import copy, hashlib, json, re, sys
 from pathlib import Path
 from lxml import html
 root=Path(sys.argv[1]); here=root/'books/space-marines/v2'
-rows=json.loads((here/'generated/effective.json').read_text(encoding='utf8'))['entities']
-rows+=json.loads((here/'generated/cross-owner-references.json').read_text(encoding='utf8'))['entities']
-old={e['id'] for e in json.loads((here/'generated/native-datasheets.json').read_text(encoding='utf8'))['entities']}
-rows=[e for e in rows if e['id'] not in old]
+rows=json.load(sys.stdin)
+inline=[e for e in rows if e['kind']=='WEAPON_PROFILE']
+rows=[e for e in rows if e['kind']!='WEAPON_PROFILE']
+assert len(rows)==198 and len(inline)==1
 trees={}; out={}; normalized=0
 tokens=lambda s: re.findall(r'\w+',s,flags=re.UNICODE)
 for e in rows:
@@ -65,25 +73,45 @@ for e in rows:
   cptext=' '.join(''.join(cp[0].itertext()).split());m=re.fullmatch(r'(\d+)CP',cptext);assert m
   categorytext=' '.join(''.join(category[0].itertext()).split())
   out[e['id']]={'cp':int(m[1]),'category':categorytext,'body':' '.join(''.join(body[0].itertext()).split())}
-print(json.dumps({'records':len(rows),'fullTexts':normalized,'stratagems':out},ensure_ascii=False))
+weapons={}
+for e in inline:
+ p=root/e['provenance']['document']
+ assert hashlib.sha256(p.read_bytes()).hexdigest().upper()==e['provenance']['sha256']
+ n=html.parse(str(p)).xpath(e['provenance']['pointer'])[0]
+ cells=n.xpath('./td'); assert len(cells)==7
+ assert e['id']=='weapon-sm-a6208152793e4b34' and e['parentId']=='enhancement-sm-90b7ccf121e34215'
+ names=n.xpath('./td[1]//b[@class="dsWeaponName"]'); assert len(names)==1
+ values=[' '.join(c.text_content().split()) for c in cells[1:]]
+ assert values==['Melee','6','2+','7','-3','3']
+ expected=dict(zip(['range','attacks','skill','strength','ap','damage'],values))
+ expected.update(name=' '.join(names[0].text_content().split()),abilities=[])
+ assert expected['name']=='Imperium’s Sword'
+ for key,value in expected.items(): assert e['data'][key]==value
+ weapons[e['id']]=expected
+print(json.dumps({'records':len(rows),'fullTexts':normalized,'stratagems':out,'inlineWeapons':weapons},ensure_ascii=False))
 `;
 const repo=fileURLToPath(new URL('../../../',import.meta.url));
-const probe=spawnSync(python,['-X','utf8','-c',rawOracle,repo],{encoding:'utf8',maxBuffer:8*1024*1024});
+const probe=spawnSync(python,['-X','utf8','-c',rawOracle,repo],{encoding:'utf8',input:JSON.stringify([...additions,...cross.entities]),maxBuffer:8*1024*1024});
 assert.equal(probe.status,0,'Independent RAW oracle failed: '+probe.stderr);
 const raw=JSON.parse(probe.stdout);
 assert.equal(raw.records,198);assert.equal(Object.keys(raw.stratagems).length,88);
+assert.deepEqual(Object.keys(raw.inlineWeapons),[INLINE_WEAPON]);
 
 export function assertNativeBook(result){
  const {model,payload,deathwatch,coverage}=result;
  assert.equal(model.bookId,'space-marines');assert.equal(deathwatch.model.bookId,'deathwatch');
- assert.equal(model.entities.length,1714);assert.equal(payload.cards.length,1714);
+ assert.equal(model.entities.length,1715);assert.equal(payload.cards.length,1715);
+ assert.equal(model.entities.filter(e=>e.id!==INLINE_WEAPON).length,1714);
+ assert.equal(payload.cards.filter(e=>e.id!==INLINE_WEAPON).length,1714);
  assert.equal(deathwatch.model.entities.length,8);assert.equal(deathwatch.payload.cards.length,8);
  assert.equal(payload.schema,'army-book-app-v2/presentation');
  assert.deepEqual(sort(model.entities.map(e=>e.id)),sort(facts.entities.map(e=>e.id)));
  assert.deepEqual(sort(deathwatch.model.entities.map(e=>e.id)),sort(cross.entities.map(e=>e.id)));
  const records=index([...model.entities,...deathwatch.model.entities]);
  const cards=index([...payload.cards,...deathwatch.payload.cards]);
- assert.equal(records.size,1722);assert.equal(cards.size,1722);
+ assert.equal(records.size,1723);assert.equal(cards.size,1723);
+ assert.equal([...records.keys()].filter(id=>id!==INLINE_WEAPON).length,1722);
+ assert.equal([...cards.keys()].filter(id=>id!==INLINE_WEAPON).length,1722);
  assert.deepEqual(sort(records.keys()),sort(enrolled.map(e=>e.id)),'Persistent source ledger differs');
  assert.deepEqual(sort(cards.keys()),sort(records.keys()),'Lost/invented canonical card');
  const sourceIds=new Map(all.map(e=>[e.sourceEntityId,e.id]));
@@ -121,9 +149,17 @@ export function assertNativeBook(result){
     assert.notEqual(at(entity.data,f.source.path),undefined,'Unbacked field');
     assert.deepEqual(f.value,at(entity.data,f.source.path),'Field value changed');
    }
-   if(!oldIds.has(original.id)&&original.kind!=='DETACHMENT'){
+   if(!oldIds.has(original.id)&&original.kind!=='DETACHMENT'&&original.kind!=='WEAPON_PROFILE'){
     assert.equal(field(card,'/text')?.value,original.data.text,'Full conditional text absent');
     assert.equal(field(card,'/title')?.value,original.data.title);
+   }
+   if(original.id===INLINE_WEAPON){
+    assert.equal(original.kind,'WEAPON_PROFILE');assert.equal(card.parentId,INLINE_OWNER);
+    assert.equal(entity.data.mode,'melee');
+    for(const [key,value]of Object.entries(raw.inlineWeapons[INLINE_WEAPON])){
+     assert.deepEqual(entity.data[key],value);
+     if(key!=='abilities')assert.equal(field(card,'/'+key)?.value,value,'Inline weapon fact lost '+key);
+    }
    }
    if(original.kind==='ENHANCEMENT'){
     assert.equal(field(card,'/eligibilityText')?.value,original.data.eligibilityText,'Eligibility truncated');
@@ -146,16 +182,16 @@ export function assertNativeBook(result){
  // Full-book presentation must reuse the frozen native datasheet projection.
  const oldCards=index(presentation3a.cards),oldRecords=index(native3a.entities);
  for(const id of oldIds){assert.deepEqual(JSON.parse(JSON.stringify(records.get(id))),oldRecords.get(id),'Stage 3A adaptation changed');assert.deepEqual(JSON.parse(JSON.stringify(cards.get(id))),oldCards.get(id),'Stage 3A card changed');}
- assert.deepEqual(Object.fromEntries(Object.keys(expectedKinds).map(kind=>[kind,additions.filter(e=>e.kind===kind).length])),expectedKinds);
- assert.equal(additions.filter(e=>e.kind==='ARMY_RULE'&&e.data.ruleClass==='ARMY_RULE').length,3);
- assert.equal(additions.filter(e=>e.kind==='ENHANCEMENT'&&e.data.itemKind==='ENHANCEMENT').length,47);
- assert.equal(additions.filter(e=>e.kind==='ENHANCEMENT'&&e.data.itemKind==='UNIT_UPGRADE').length,9);
- assert.equal(additions.filter(e=>e.kind==='DETACHMENT'&&e.data.sourcePartition==='BASE').length,15);
- assert.equal(additions.filter(e=>e.kind==='DETACHMENT'&&e.data.sourcePartition!=='BASE').length,6);
+ assert.deepEqual(Object.fromEntries(Object.keys(expectedKinds).map(kind=>[kind,ruleAdditions.filter(e=>e.kind===kind).length])),expectedKinds);
+ assert.equal(ruleAdditions.filter(e=>e.kind==='ARMY_RULE'&&e.data.ruleClass==='ARMY_RULE').length,3);
+ assert.equal(ruleAdditions.filter(e=>e.kind==='ENHANCEMENT'&&e.data.itemKind==='ENHANCEMENT').length,47);
+ assert.equal(ruleAdditions.filter(e=>e.kind==='ENHANCEMENT'&&e.data.itemKind==='UNIT_UPGRADE').length,9);
+ assert.equal(ruleAdditions.filter(e=>e.kind==='DETACHMENT'&&e.data.sourcePartition==='BASE').length,15);
+ assert.equal(ruleAdditions.filter(e=>e.kind==='DETACHMENT'&&e.data.sourcePartition!=='BASE').length,6);
  const groups=new Map(payload.groups.map(g=>[g.id,g.itemIds]));
- assert.deepEqual(sort(groups.get('army-rules')||[]),sort(additions.filter(e=>e.kind==='ARMY_RULE'&&e.data.ruleClass==='ARMY_RULE').map(e=>e.id)));
- assert.deepEqual(sort(groups.get('source-conditions')||[]),sort(additions.filter(e=>e.kind==='ARMY_RULE'&&e.data.ruleClass==='SOURCE_CONDITION').map(e=>e.id)));
- assert.deepEqual(sort(groups.get('detachments')||[]),sort(additions.filter(e=>e.kind==='DETACHMENT').map(e=>e.id)));
+ assert.deepEqual(sort(groups.get('army-rules')||[]),sort(ruleAdditions.filter(e=>e.kind==='ARMY_RULE'&&e.data.ruleClass==='ARMY_RULE').map(e=>e.id)));
+ assert.deepEqual(sort(groups.get('source-conditions')||[]),sort(ruleAdditions.filter(e=>e.kind==='ARMY_RULE'&&e.data.ruleClass==='SOURCE_CONDITION').map(e=>e.id)));
+ assert.deepEqual(sort(groups.get('detachments')||[]),sort(ruleAdditions.filter(e=>e.kind==='DETACHMENT').map(e=>e.id)));
  for(const [view,expected]of [[payload,additions],[deathwatch.payload,cross.entities]]){
   assert.equal(view.bookPresentation.schema,'army-book-app-v2/book-v1-presentation');
   assert.deepEqual(sort(Object.keys(view.bookPresentation.records)),sort(expected.map(e=>e.id)),'Book layout source coverage');
@@ -170,10 +206,10 @@ export function assertNativeBook(result){
    }
   }
  }
- const primary=additions.filter(e=>e.kind==='DETACHMENT_RULE'&&sourceById.get(e.parentId)?.kind==='DETACHMENT');
- const nested=additions.filter(e=>e.kind==='DETACHMENT_RULE'&&sourceById.get(e.parentId)?.kind==='DETACHMENT_RULE');
+ const primary=ruleAdditions.filter(e=>e.kind==='DETACHMENT_RULE'&&sourceById.get(e.parentId)?.kind==='DETACHMENT');
+ const nested=ruleAdditions.filter(e=>e.kind==='DETACHMENT_RULE'&&sourceById.get(e.parentId)?.kind==='DETACHMENT_RULE');
  assert.equal(primary.length,21);assert.deepEqual(sort(nested.map(e=>e.data.title)),['Defensive Mastery','Unparalleled Tactician','Wrath of the First Khan'].sort());
- for(const det of [...additions,...cross.entities].filter(e=>e.kind==='DETACHMENT')){
+ for(const det of [...ruleAdditions,...cross.entities].filter(e=>e.kind==='DETACHMENT')){
   const card=cards.get(det.id);
   for(const key of ['ruleIds','enhancementIds','stratagemIds'])for(const id of det.data[key])assert.equal(sourceById.get(id)?.parentId,det.id,'Foreign Detachment child');
   for(const id of det.data.ruleIds)assert(card.children.includes(id),'Primary Detachment block missing');
@@ -194,18 +230,19 @@ export function assertNativeBook(result){
   ['stratagem-sm-df1a5abb4e824983','Your unit is not able to embark within a TRANSPORT until the end of the turn.']
  ]){assert(sourceById.get(id).data.text.includes(clause));assert(field(cards.get(id),'/text').value.includes(clause),'Post-effect clause missing');}
  assert(payload.cards.every(c=>!cross.entities.some(e=>e.id===c.id)),'Deathwatch mixed into SM');
- assert.deepEqual(coverage.sourceCounts,{spaceMarines:1714,deathwatch:8,total:1722});
+ assert.deepEqual(coverage.sourceCounts,{spaceMarines:1715,deathwatch:8,total:1723});
  assert.deepEqual(sort(coverage.stage3aIds),sort(oldIds));assert.deepEqual(sort(coverage.stage3bIds),sort(additions.map(e=>e.id)));
  assert.deepEqual(sort(coverage.deathwatchIds),sort(cross.entities.map(e=>e.id)));
  assert.deepEqual(coverage.missingIds,[]);assert.deepEqual(coverage.overlapIds,[]);
- assert.equal(coverage.records.length,1722);assert.equal(new Set(coverage.records.map(e=>e.id)).size,1722);
+ assert.equal(coverage.records.length,1723);assert.equal(new Set(coverage.records.map(e=>e.id)).size,1723);
+ assert.equal(coverage.records.filter(e=>e.id!==INLINE_WEAPON).length,1722);
  for(const row of coverage.records){const e=sourceById.get(row.id);assert(e);assert.equal(row.bookId,e.bookId);assert.equal(row.kind,e.kind);assert.equal(row.parentId||null,e.parentId||null);
   assert.equal(row.stage,e.bookId==='deathwatch'?'DEATHWATCH_REFERENCE':oldIds.has(e.id)?'3A':'3B');}
  assert.equal(model.entities.filter(e=>e.sourceKind==='COMPOSITION_MEMBER'&&e.data.profileBindingStatus==='NOT_PROVEN').length,3);
  const bridges=read('./mfm-identity-candidates.json').candidateBindings;
  assert.equal(bridges.length,164);
  assert(bridges.every(e=>e.status==='NOT_PROVEN'&&e.active===false&&e.mfmRecordId===null),'Unreviewed MFM candidate activated');
- return {records:1722,stage3a:1524,stage3b:190,deathwatch:8,nestedBlocks:3,independentRawTexts:raw.fullTexts,stratagemCpFromRaw:88};
+ return {records:1723,stage3a:1524,stage3b:191,oldRuleRecords:190,inlineWeaponProfiles:1,deathwatch:8,nestedBlocks:3,independentRawTexts:raw.fullTexts,stratagemCpFromRaw:88};
 }
 
 // A small component test double, limited to the DOM methods used by this
@@ -226,11 +263,12 @@ function node(tag,classes='',text){
 const descendants=element=>[element,...element.childNodes.flatMap(child=>typeof child==='object'?descendants(child):[])];
 function assertComponentRendering(result){
  let rendered=0;
- for(const [view,sources]of [[result.payload,additions],[result.deathwatch.payload,cross.entities]]){
+ for(const [view,sources]of [[result.payload,ruleAdditions],[result.deathwatch.payload,cross.entities]]){
   const cards=index(view.cards),document={createTextNode:text=>node('#text','',text)};
   const factValue=(tag,field)=>{const element=node(tag,'v2-field-value',field.displayValue??field.value);element.dataset.factId=field.id;element.dataset.factValue=structuredClone(field.value);return element;};
   const anchor=(label,id)=>{const element=node('a','',label);element.attributes.href='#'+id;return element;};
-  const presenter=createBookPresenter({document,payload:view,cards,el:node,factValue,anchor,allowedIds:()=>null});
+  const renderWeapon=card=>renderReferenceWeapon({el:node,card,factValue});
+  const presenter=createBookPresenter({document,payload:view,cards,el:node,factValue,anchor,renderWeapon,allowedIds:()=>null});
   for(const source of sources){
    const card=cards.get(source.id);assert(presenter.accepts(card));
    const renderedNode=presenter.render(card),tree=descendants(renderedNode);
@@ -255,6 +293,22 @@ function assertComponentRendering(result){
     }
     assert.equal(bound.filter(element=>element.dataset.factId.startsWith(source.id+'::/lines/')).length,sections.length*2,'Extra/missing source Stratagem clauses rendered');
    }else if(source.kind!=='DETACHMENT')expectedField('/text',source.data.text);
+   if(source.id===INLINE_OWNER){
+    assert.deepEqual(card.inlineWeaponIds,[INLINE_WEAPON]);
+    const embedded=tree.filter(element=>element.dataset.cardId===INLINE_WEAPON);
+    assert.equal(embedded.length,1,'Missing/duplicate bound inline weapon');
+    const tables=tree.filter(element=>element.tag==='table'&&element.dataset.weaponProfileId===INLINE_WEAPON);
+    assert.equal(tables.length,1,'Inline weapon must remain a structured table');
+    const tableTree=descendants(tables[0]);
+    assert.deepEqual(tableTree.filter(element=>element.tag==='th').map(element=>element.textContent),['Range','A','WS','S','AP','D']);
+    assert.deepEqual(tableTree.filter(element=>element.tag==='td').map(element=>element.textContent),['Melee','6','2+','7','-3','3']);
+    const names=byFact(INLINE_WEAPON+'::/name');assert.equal(names.length,1);
+    assert.equal(names[0].textContent,'Imperium’s Sword');
+    for(const key of ['range','attacks','skill','strength','ap','damage'])assert.equal(byFact(INLINE_WEAPON+'::/'+key).length,1);
+    const occurrence=source.data.inlineTableOccurrences.find(row=>row.field.join('/')==='text');
+    assert.ok(occurrence&&source.data.text.split(occurrence.text).length===2);
+    assert.equal(expectedField('/text',source.data.text).textContent,source.data.text.replace(occurrence.text,'').trim(),'Only captured table echo may be suppressed');
+   }
    if(source.kind==='ENHANCEMENT'&&source.data.itemKind==='UNIT_UPGRADE'){
     assert.equal(expectedField('/itemKind','UNIT_UPGRADE').textContent,'UNIT Upgrade','Upgrade rendered as ordinary Enhancement');
    }
@@ -278,8 +332,8 @@ assert.equal(JSON.stringify({facts,base,cross}),original,'Producer mutates factu
 assert.deepEqual(buildNativeBook({facts,base,cross}),result,'Nondeterministic double build');
 assert.deepEqual(buildNativeBook({facts:{...facts,entities:[...facts.entities].reverse()},base:{...base,entities:[...base.entities].reverse()},
  cross:{...cross,entities:[...cross.entities].reverse()}}),result,'Source order changes identities or presentation');
-const nested=additions.find(e=>e.kind==='DETACHMENT_RULE'&&sourceById.get(e.parentId)?.kind==='DETACHMENT_RULE');
-const strat=additions.find(e=>e.kind==='STRATAGEM'),enh=additions.find(e=>e.kind==='ENHANCEMENT');
+const nested=ruleAdditions.find(e=>e.kind==='DETACHMENT_RULE'&&sourceById.get(e.parentId)?.kind==='DETACHMENT_RULE');
+const strat=ruleAdditions.find(e=>e.kind==='STRATAGEM'),enh=ruleAdditions.find(e=>e.kind==='ENHANCEMENT');
 let mutations=0;
 for(const [name,change]of [
  ['missing nested block',r=>{r.model.entities=r.model.entities.filter(e=>e.id!==nested.id);}],
@@ -295,7 +349,7 @@ for(const [name,change]of [
  ['guessed unresolved composition',r=>{r.model.entities.find(e=>e.sourceKind==='COMPOSITION_MEMBER'&&e.data.profileBindingStatus==='NOT_PROVEN').data.profileBindingStatus='PROVEN';}],
  ['fabricated points',r=>{r.model.entities.find(e=>e.kind==='DETACHMENT').data.points=0;}],
  ['official/source provenance lost',r=>{r.payload.cards.find(c=>c.id===enh.id).provenance={};}],
- ['Upgrade shown as ordinary Enhancement',r=>{field(r.payload.cards.find(c=>c.id===additions.find(e=>e.data.itemKind==='UNIT_UPGRADE').id),'/itemKind').displayValue='Enhancement';}],
+ ['Upgrade shown as ordinary Enhancement',r=>{field(r.payload.cards.find(c=>c.id===ruleAdditions.find(e=>e.data.itemKind==='UNIT_UPGRADE').id),'/itemKind').displayValue='Enhancement';}],
  ['ledger missing source record',r=>{r.coverage.records.pop();}]
  ,['nested popup unreachable',r=>{r.payload.cards.find(c=>c.id===nested.parentId).links=[];}]
  ,['Detachment layout wrong rule',r=>{r.payload.bookPresentation.records[strat.parentId].ruleIds=[nested.id];}]
@@ -309,6 +363,7 @@ for(const [name,change]of [
 ]){const input=structuredClone({facts,base,cross});change(input);assert.throws(()=>buildNativeBook(input),undefined,'Producer accepts '+name);mutations++;}
 let componentMutations=0;
 for(const [name,change]of [
+ ['inline table replaced with equivalent prose',r=>{const c=r.payload.cards.find(c=>c.id===INLINE_OWNER);c.inlineWeaponIds=[];c.inlineTables=[];field(c,'/text').displayValue=field(c,'/text').value;}],
  ['missing rendered CP',r=>{const c=r.payload.cards.find(c=>c.id===strat.id);c.fields=c.fields.filter(f=>f.source.path!=='/cp');}],
  ['missing rendered WHEN',r=>{const c=r.payload.cards.find(c=>c.id===strat.id);c.fields=c.fields.filter(f=>f.source.path!=='/lines/0/label');}],
  ['missing rendered secondary clause',r=>{const c=r.payload.cards.find(c=>c.id==='stratagem-sm-f5590987ff0f48fe');c.fields=c.fields.filter(f=>!f.source.path.startsWith('/lines/3/'));}],

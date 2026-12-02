@@ -1,3 +1,5 @@
+import {runInlineWeaponRosterQA} from '../../space-marines/v2/inline-weapon-roster-qa.mjs';
+import {createDarkAngelsRosterRuntime} from './roster-runtime.mjs';
 import {parseSourceFixtureJSON} from '../../../tests/helpers/source-refs-fixtures.mjs';
 import {sourceSnapshot} from '../../shared/source-refs-v2/source-refs.mjs';
 /** Independent source/input parity through the real shared import boundary.
@@ -115,7 +117,10 @@ check('83-source-datasheets-113-profile-occurrences-and-native-projections',()=>
 });
 check('all-source-weapon-profiles-retain-exact-physical-owner-and-quantity',()=>{
  const shared=createRosterImportService(book,book.importBindings);
- for(const weapon of book.entities.filter(row=>row.kind==='WEAPON_PROFILE')){
+ const profiles=book.entities.filter(row=>row.kind==='WEAPON_PROFILE');
+ const contributed=profiles.filter(row=>index.get(row.parentId)?.kind!=='DATASHEET');
+ assert.deepEqual(contributed.map(row=>[row.id,row.parentId]),[['weapon-sm-a6208152793e4b34','enhancement-sm-90b7ccf121e34215']]);
+ for(const weapon of profiles.filter(row=>index.get(row.parentId)?.kind==='DATASHEET')){
   const input=fixture(weapon.parentId,{weapon:sources.get(weapon.id).data.name}),result=shared.import(header()+input.text);
   assert.equal(result.status,'READY',weapon.id+' '+JSON.stringify(result.needsBindings));
   const unit=result.roster.units[0],row=unit.modelRows[0],selection=row.selections[0];
@@ -125,6 +130,11 @@ check('all-source-weapon-profiles-retain-exact-physical-owner-and-quantity',()=>
   weaponEvidence.push({canonicalWeaponId:weapon.id,ownerUnitId:weapon.parentId,physicalQuantity:selection.physicalQuantity,status:'PASS'});
  }
  assert.equal(weaponEvidence.length,397);
+ const contribution=runInlineWeaponRosterQA({built:{book},runtimeBook:book,
+  createRuntime:createDarkAngelsRosterRuntime,buildPresentation:()=>payload});
+ assert.equal(contribution.status,'PASS');
+ assert.equal(contribution.physicalBearers,1);
+ assert.equal(contribution.peerSiblingBodyguardIsolation,'PASS');
 });
 // GW's 16 September 2026 preview allows Deathwatch Support in any Space Marines army.
 // https://www.warhammer-community.com/en-gb/articles/xciydqwa/space-marines-detachments-space-wolves-black-templars-and-deathwatch/

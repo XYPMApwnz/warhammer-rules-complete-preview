@@ -1,9 +1,9 @@
 {
   "sourceLedger": {
     "sourceCounts": {
-      "spaceMarines": 1714,
+      "spaceMarines": 1715,
       "deathwatch": 8,
-      "total": 1722
+      "total": 1723
     },
     "stage3aIds": [
       "ability-sm-022ef427b01e4c7b",
@@ -1721,7 +1721,8 @@
       "stratagem-sm-e25acace6b584a5e",
       "stratagem-sm-e7abe776b8534bda",
       "stratagem-sm-ee7521323e3742d5",
-      "stratagem-sm-f5590987ff0f48fe"
+      "stratagem-sm-f5590987ff0f48fe",
+      "weapon-sm-a6208152793e4b34"
     ],
     "deathwatchIds": [
       "army-rule-dw-c60cbc8c0a314778",
@@ -12738,6 +12739,13 @@
         "kind": "WEAPON_PROFILE",
         "stage": "3A",
         "parentId": "unit-sm-bc409233f3fe4dc1"
+      },
+      {
+        "id": "weapon-sm-a6208152793e4b34",
+        "bookId": "space-marines",
+        "kind": "WEAPON_PROFILE",
+        "stage": "3B",
+        "parentId": "enhancement-sm-90b7ccf121e34215"
       },
       {
         "id": "weapon-sm-a6d83e8b10434022",

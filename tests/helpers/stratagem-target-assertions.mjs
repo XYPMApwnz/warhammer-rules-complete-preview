@@ -8,6 +8,7 @@ import {getCurrentMfmSource} from '../../mfm/content/current-mfm-release.mjs';
 import {createEffectiveMfmCatalog} from '../../mfm/content/effective-mfm-catalog.mjs';
 import {readOfficialUpdates} from '../../books/shared/official-updates-v1/book.mjs';
 import {assertCurrentGwContracts} from './current-gw-contract.mjs';
+import {reviewedInlineWeaponExpectation} from './reviewed-inline-weapon-contract.mjs';
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 function priorContracts(book,expected){
  const restored=[];
@@ -40,7 +41,9 @@ export function assertRealTargetContracts(bookId,expected){
   return record;
  };
  const currentExpected=accepted.map(row=>({...row,contract:currentMfmContractExpectation(row.contract,{bookId,resolveOwnedFact})}));
- assertCurrentGwContracts(priorContracts(book,expected),currentExpected,{
+ const current=priorContracts(book,expected);
+ const reviewedExpected=reviewedInlineWeaponExpectation(current,currentExpected);
+ assertCurrentGwContracts(current,reviewedExpected,{
   historicalBook:historical.decoded[runtimeFile],currentBook:book,document:readOfficialUpdates(bookId).document
  });
  const single=declarations[0],old=()=>{const copy=structuredClone(book);const c=copy.entities.find(e=>e.id===single.ruleId).ruleContract;

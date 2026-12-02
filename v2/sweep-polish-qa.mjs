@@ -1,3 +1,4 @@
+import '../tests/reviewed-inline-weapon-contract-qa.mjs';
 /** Player requirements for display-only names, ownership and shared prose. */
 import assert from 'node:assert/strict';
 import {physicalUnitCaption,physicalModelCaption} from '../books/shared/army-book-app-v2/cosmetics.mjs';
@@ -39,3 +40,4 @@ for(const change of [r=>r.ruleId='different-rule',r=>r.policy.contextQuote+=' A 
 }
 assert.notEqual(conditionalSourceTextKey(row,{...provenance,pointer:'/different-rule'},{sourceKind:'DETACHMENT_RULE'}),key);checks++;
 console.log(JSON.stringify({status:'PASS',checks,sourceFactsMutated:false,physicalRecipientsMutated:false}));
+import '../books/shared/army-book-app-v2/weapon-table-contract-qa.mjs';

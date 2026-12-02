@@ -2417,8 +2417,8 @@
     "enhancement-sm-90130970a79d4ac0#text:26-44": "STATIC_MECHANIC_UNSUPPORTED_OR_MIXED_SOURCE_CONTEXT",
     "enhancement-sm-90130970a79d4ac0#text:45-134": "STATIC_MECHANIC_UNSUPPORTED_OR_MIXED_SOURCE_CONTEXT",
     "enhancement-sm-90544ca326d243be#text:21-104": "SOURCE_ELIGIBILITY_CONTEXT",
-    "enhancement-sm-90b7ccf121e34215#text:19-47": "STATIC_MECHANIC_UNSUPPORTED_OR_MIXED_SOURCE_CONTEXT",
-    "enhancement-sm-90b7ccf121e34215#text:48-168": "STATIC_MECHANIC_UNSUPPORTED_OR_MIXED_SOURCE_CONTEXT",
+    "enhancement-sm-90b7ccf121e34215#text:19-47": "SOURCE_ELIGIBILITY_CONTEXT",
+    "enhancement-sm-90b7ccf121e34215#text:48-168": "SOURCE_BOUND_INLINE_WEAPON_CONTRIBUTION",
     "enhancement-sm-928cd50003a8461e#text:19-56": "SOURCE_ELIGIBILITY_CONTEXT",
     "enhancement-sm-96a03924178349b9#text:21-49": "SOURCE_STATIC_CANDIDATE_OR_EXPLICIT_COMPOUND_CONTEXT",
     "enhancement-sm-96a03924178349b9#text:50-82": "SOURCE_STATIC_CANDIDATE_OR_EXPLICIT_COMPOUND_CONTEXT",
@@ -3323,14 +3323,6 @@
       "reason": "Permanent eligibility permission for actions despite movement/engagement/shock; no typed action/phase eligibility permission. Retain full source text.",
       "clauseIds": [
         "ability-sm-d74f321b15b44943#text:0-172"
-      ]
-    },
-    {
-      "canonicalId": "enhancement-sm-90b7ccf121e34215",
-      "reason": "Static weapon grant but no independently source-proven canonical WEAPON_PROFILE identity for inline Imperium Sword. No invented profile ID.",
-      "clauseIds": [
-        "enhancement-sm-90b7ccf121e34215#text:19-47",
-        "enhancement-sm-90b7ccf121e34215#text:48-168"
       ]
     },
     {
@@ -4268,6 +4260,39 @@
     "STATIC_CAPACITY_FACT_WITHOUT_EMBARKED_STATE": "Source capacity/model-size restrictions remain text; current physical roster has no proven embark/disembark assignment state. Not falsely classified as a conditional numeric effect.",
     "PSYCHIC_ROLL_AND_BATTLE_ACTION_TEXT": "Psychic roll, shock, phase and duration requirements cannot be assumed satisfied.",
     "ARMY_FORMATION_RESTRICTION": "Warlord requirement belongs to army formation; do not add a legality validator.",
-    "BATTLE_ACTION_TEXT": "CP/WHEN/TARGET/EFFECT and conditions remain source-backed; no battle event or target state assumed."
-  }
+    "BATTLE_ACTION_TEXT": "CP/WHEN/TARGET/EFFECT and conditions remain source-backed; no battle event or target state assumed.",
+    "SOURCE_BOUND_INLINE_WEAPON_CONTRIBUTION": "Accepted inline source row independently binds one canonical WEAPON_PROFILE; the existing CONTRIBUTE_WEAPON_PROFILE executes on exactly the assigned physical MODEL."
+  },
+  "inlineWeaponCases": [
+    {
+      "ruleId": "enhancement-sm-90b7ccf121e34215",
+      "clauseId": "inline-weapon-contribution",
+      "ownerId": "detachment-sm-c8f2ae568f594e1b",
+      "weaponProfileId": "weapon-sm-a6208152793e4b34",
+      "completeClauseIds": [
+        "enhancement-sm-90b7ccf121e34215#text:48-168"
+      ],
+      "sourceProof": {
+        "canonicalId": "weapon-sm-a6208152793e4b34",
+        "sourceEntityId": "sm-source-a88dceba04ec4d1f",
+        "document": "books/space-marines/v2/sources/raw/wahapedia-space-marines-main.html",
+        "pointer": "/html/body/div/div[1]/div[3]/div[8]/div[3]/div[3]/div[1]/table/tbody[2]/tr/td/div[2]/table/tbody[3]/tr[2]"
+      },
+      "expected": {
+        "mode": "melee",
+        "name": "Imperium’s Sword",
+        "range": "Melee",
+        "attacks": "6",
+        "skill": "2+",
+        "strength": "7",
+        "ap": "-3",
+        "damage": "3",
+        "abilities": [],
+        "exactPhysicalModelBearer": true,
+        "peerSiblingBodyguardIsolation": true,
+        "assignmentRemoval": true
+      },
+      "runtimeQA": "books/space-marines/v2/inline-weapon-roster-qa.mjs"
+    }
+  ]
 }
